@@ -20,12 +20,14 @@
     --muted:   rgba(240,237,232,0.45);
   }
 
+  html.light,
+  .light,
   :root.light {
-    --bg:      #F6F3EE;
+    --bg:      #F8F5EE;
     --surface: #FFFFFF;
     --border:  rgba(0,0,0,0.08);
     --text:    #0E1724;
-    --muted:   rgba(14,23,36,0.5);
+    --muted:   rgba(14,23,36,0.65);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -69,12 +71,21 @@
 /* ─── Section overlay helpers ───────────────────────── */
 /* Use on sections that should float over the animated bg */
 .section-overlay {
-  background: rgba(8, 14, 24, 0.82);
-  backdrop-filter: blur(2px);
+  background: rgba(8, 14, 24, 0.75);
+  backdrop-filter: blur(8px);
 }
+.light .section-overlay {
+  background: rgba(250, 248, 243, 0.82);
+  backdrop-filter: blur(8px);
+}
+
 .section-overlay-light {
   background: rgba(14, 23, 36, 0.88);
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(8px);
+}
+.light .section-overlay-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 /* ─── Glass utility ─────────────────────────────────── */

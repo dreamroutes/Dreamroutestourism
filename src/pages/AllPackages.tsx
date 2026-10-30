@@ -31,7 +31,7 @@ export function AllPackages() {
   );
 
   return (
-    <div className="min-h-screen bg-primary">
+    <div className="min-h-screen bg-primary text-text">
       <Navbar onBookClick={() => setIsBookingOpen(true)} />
       
       <main className="pt-32 pb-24">
@@ -57,11 +57,11 @@ export function AllPackages() {
             </div>
 
             <div className="relative w-full md:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text/50" size={18} />
               <input 
                 type="text" 
                 placeholder="Search by destination..."
-                className="w-full bg-surface border border-white/10 rounded-full py-4 pl-12 pr-6 text-sm focus:outline-none focus:border-accent transition-colors"
+                className="w-full bg-surface border border-text/15 rounded-full py-4 pl-12 pr-6 text-sm text-text placeholder:text-text/40 focus:outline-none focus:border-accent transition-colors shadow-sm"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -75,21 +75,21 @@ export function AllPackages() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.05 }}
-                className="group relative h-[500px] overflow-hidden rounded-3xl"
+                className="group relative h-[500px] overflow-hidden rounded-3xl shadow-xl"
               >
                 <img 
                   src={pkg.image} 
                   alt={pkg.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-[#080E18]/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
                 
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="flex items-center gap-2 mb-2">
                     <MapPin size={14} className="text-accent" />
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-gray-300">{pkg.location}</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-gray-200">{pkg.location}</span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">{pkg.title}</h3>
+                  <h3 className="text-2xl font-bold mb-4 text-white">{pkg.title}</h3>
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
                       <p className="text-accent font-bold text-lg tracking-widest">
@@ -97,14 +97,14 @@ export function AllPackages() {
                       </p>
                       <button 
                         onClick={() => handleItemClick(pkg)}
-                        className="text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-accent transition-colors"
+                        className="text-[10px] font-bold uppercase tracking-widest text-white/70 hover:text-accent transition-colors"
                       >
                         More Information
                       </button>
                     </div>
                     <div 
                       onClick={() => setIsBookingOpen(true)}
-                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary cursor-pointer hover:bg-accent transition-colors"
+                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#080E18] cursor-pointer hover:bg-accent transition-colors shadow-md"
                     >
                       <ArrowUpRight size={24} />
                     </div>

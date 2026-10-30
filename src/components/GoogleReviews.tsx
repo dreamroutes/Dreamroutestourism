@@ -77,16 +77,16 @@ export function GoogleReviews() {
   };
 
   return (
-    <section id="reviews" className="py-24 md:py-32 bg-gradient-to-b from-surface via-primary to-surface relative overflow-hidden">
+    <section id="reviews" className="py-24 md:py-32 section-overlay relative overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* Header with Google Rating Badge */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16 pb-12 border-b border-white/10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16 pb-12 border-b border-text/10">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-4">
+            <div className="inline-flex items-center gap-2 bg-surface border border-text/10 rounded-full px-4 py-1.5 mb-4 shadow-sm">
               {/* Google G Logo SVG */}
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -94,21 +94,21 @@ export function GoogleReviews() {
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
-              <span className="text-xs font-bold text-white tracking-wider uppercase">Google Verified Reviews</span>
+              <span className="text-xs font-bold text-text tracking-wider uppercase">Google Verified Reviews</span>
             </div>
 
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-3">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-text mb-3">
               What Our Travelers Say
             </h2>
-            <p className="text-gray-400 text-sm md:text-base font-light max-w-xl">
+            <p className="text-text/70 text-sm md:text-base font-light max-w-xl">
               Real experiences shared by clients who explored Dubai and the UAE with Dream Routes Tourism.
             </p>
           </div>
 
           {/* Overall Rating Box */}
-          <div className="bg-surface/80 border border-white/10 rounded-3xl p-6 flex items-center gap-6 shadow-2xl backdrop-blur-xl">
-            <div className="text-center border-r border-white/10 pr-6">
-              <div className="text-4xl font-extrabold text-white flex items-center gap-1">
+          <div className="bg-surface border border-text/10 rounded-3xl p-6 flex items-center gap-6 shadow-xl backdrop-blur-xl">
+            <div className="text-center border-r border-text/10 pr-6">
+              <div className="text-4xl font-extrabold text-text flex items-center gap-1">
                 4.8
               </div>
               <div className="flex items-center gap-1 text-yellow-400 mt-1">
@@ -116,11 +116,11 @@ export function GoogleReviews() {
                   <Star key={i} size={14} fill="currentColor" />
                 ))}
               </div>
-              <span className="text-[10px] text-gray-400 mt-1 block">Based on Google Reviews</span>
+              <span className="text-[10px] text-text/60 mt-1 block">Based on Google Reviews</span>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+              <div className="flex items-center gap-2 text-xs text-emerald-500 font-semibold">
                 <ShieldCheck size={16} /> 100% Authentic Ratings
               </div>
               <a
@@ -141,13 +141,15 @@ export function GoogleReviews() {
           <div className="flex items-center justify-end gap-3 mb-6">
             <button
               onClick={prevSlide}
-              className="p-3 rounded-full bg-surface border border-white/10 text-white hover:bg-accent hover:text-primary transition-colors"
+              aria-label="Previous Reviews"
+              className="p-3 rounded-full bg-surface border border-text/10 text-text hover:bg-accent hover:text-primary transition-colors shadow-sm"
             >
               <ChevronLeft size={20} />
             </button>
             <button
               onClick={nextSlide}
-              className="p-3 rounded-full bg-surface border border-white/10 text-white hover:bg-accent hover:text-primary transition-colors"
+              aria-label="Next Reviews"
+              className="p-3 rounded-full bg-surface border border-text/10 text-text hover:bg-accent hover:text-primary transition-colors shadow-sm"
             >
               <ChevronRight size={20} />
             </button>
@@ -164,10 +166,10 @@ export function GoogleReviews() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: offset * 0.1 }}
-                  className="bg-surface/60 border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-accent/40 transition-all duration-300 shadow-xl relative group"
+                  className="bg-surface border border-text/10 rounded-3xl p-8 flex flex-col justify-between hover:border-accent/40 transition-all duration-300 shadow-xl relative group"
                 >
                   {/* Watermark Quote Icon */}
-                  <MessageSquareQuote className="absolute top-6 right-6 text-white/5 group-hover:text-accent/10 transition-colors" size={48} />
+                  <MessageSquareQuote className="absolute top-6 right-6 text-text/5 group-hover:text-accent/10 transition-colors" size={48} />
 
                   <div>
                     {/* User Profile Header */}
@@ -175,14 +177,14 @@ export function GoogleReviews() {
                       <img
                         src={review.avatar}
                         alt={review.name}
-                        className="w-12 h-12 rounded-full object-cover border border-white/20"
+                        className="w-12 h-12 rounded-full object-cover border border-text/15"
                       />
                       <div>
-                        <h4 className="text-base font-bold text-white flex items-center gap-1.5">
+                        <h4 className="text-base font-bold text-text flex items-center gap-1.5">
                           {review.name}
-                          <CheckCircle2 size={14} className="text-blue-400" />
+                          <CheckCircle2 size={14} className="text-blue-500" />
                         </h4>
-                        <span className="text-[11px] text-gray-400 block font-light">{review.badge}</span>
+                        <span className="text-[11px] text-text/60 block font-light">{review.badge}</span>
                       </div>
                     </div>
 
@@ -199,14 +201,14 @@ export function GoogleReviews() {
                     </div>
 
                     {/* Comment Body */}
-                    <p className="text-gray-300 text-sm leading-relaxed font-light italic mb-6">
+                    <p className="text-text/80 text-sm leading-relaxed font-light italic mb-6">
                       &ldquo;{review.comment}&rdquo;
                     </p>
                   </div>
 
                   {/* Footer Stats & Date */}
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-500">
-                    <span className="flex items-center gap-1 text-emerald-400/80 font-medium">
+                  <div className="pt-4 border-t border-text/10 flex items-center justify-between text-xs text-text/50">
+                    <span className="flex items-center gap-1 text-emerald-500 font-medium">
                       <ThumbsUp size={12} /> Posted on Google
                     </span>
                     <span>{review.date}</span>
@@ -223,7 +225,7 @@ export function GoogleReviews() {
             href="https://share.google/fkaffj1E2ZmNl9S2a"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-8 py-4 text-sm font-semibold text-white hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 group"
+            className="inline-flex items-center gap-3 bg-surface border border-text/10 rounded-full px-8 py-4 text-sm font-semibold text-text hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 group shadow-sm"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

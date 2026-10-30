@@ -30,15 +30,18 @@ export function Navbar({ onBookClick }: NavbarProps) {
     { name: 'Connect',     href: '/dreamroutes' },
   ];
 
+  const isLight = theme === 'light';
+
   return (
     <nav
       style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
         transition: 'background 0.5s ease, padding 0.4s ease, border-color 0.4s ease',
         padding: isScrolled ? '1rem 0' : '1.75rem 0',
-        background: isScrolled ? 'rgba(8,14,24,0.88)' : 'transparent',
+        background: isScrolled ? (isLight ? 'rgba(255,255,255,0.95)' : 'rgba(8,14,24,0.92)') : 'transparent',
         backdropFilter: isScrolled ? 'blur(20px) saturate(180%)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(200,169,110,0.1)' : '1px solid transparent',
+        borderBottom: isScrolled ? (isLight ? '1px solid rgba(0,0,0,0.08)' : '1px solid rgba(200,169,110,0.15)') : '1px solid transparent',
+        boxShadow: isScrolled ? (isLight ? '0 4px 20px rgba(0,0,0,0.06)' : '0 4px 20px rgba(0,0,0,0.3)') : 'none',
       }}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
@@ -56,27 +59,31 @@ export function Navbar({ onBookClick }: NavbarProps) {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-[11px] font-semibold tracking-widest uppercase transition-colors duration-300"
-              style={{ color: 'rgba(240,237,232,0.65)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = '#C8A96E')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(240,237,232,0.65)')}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const defaultColor = isScrolled && isLight ? '#0E1724' : '#F0EDE8';
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-[11px] font-semibold tracking-widest uppercase transition-colors duration-300"
+                style={{ color: defaultColor }}
+                onMouseEnter={e => (e.currentTarget.style.color = '#C8A96E')}
+                onMouseLeave={e => (e.currentTarget.style.color = defaultColor)}
+              >
+                {link.name}
+              </a>
+            );
+          })}
 
           <button
+            id="desktop-theme-toggle"
             onClick={toggleTheme}
-            className="p-2 rounded-full transition-colors"
-            style={{ color: 'rgba(240,237,232,0.5)' }}
+            aria-label="Toggle Theme"
+            className="p-2 rounded-full transition-colors cursor-pointer"
           >
             {theme === 'dark'
-              ? <Sun size={17} style={{ color: '#C8A96E' }} />
-              : <Moon size={17} style={{ color: '#C8A96E' }} />}
+              ? <Sun size={18} style={{ color: '#C8A96E' }} />
+              : <Moon size={18} style={{ color: isScrolled ? '#0E1724' : '#C8A96E' }} />}
           </button>
 
           <button
@@ -94,14 +101,15 @@ export function Navbar({ onBookClick }: NavbarProps) {
 
         {/* Mobile Toggle */}
         <div className="flex items-center gap-4 md:hidden">
-          <button onClick={toggleTheme} className="p-2 rounded-full">
+          <button onClick={toggleTheme} aria-label="Toggle Theme" className="p-2 rounded-full">
             {theme === 'dark'
               ? <Sun size={19} style={{ color: '#C8A96E' }} />
-              : <Moon size={19} style={{ color: '#C8A96E' }} />}
+              : <Moon size={19} style={{ color: isScrolled && isLight ? '#0E1724' : '#C8A96E' }} />}
           </button>
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            style={{ color: '#F0EDE8' }}
+            style={{ color: isScrolled && isLight ? '#0E1724' : '#F0EDE8' }}
+            aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen
               ? <X size={26} style={{ color: '#C8A96E' }} />
@@ -119,7 +127,10 @@ export function Navbar({ onBookClick }: NavbarProps) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
             className="md:hidden overflow-hidden"
-            style={{ background: 'rgba(8,14,24,0.97)', borderBottom: '1px solid rgba(200,169,110,0.1)' }}
+            style={{
+              background: isLight ? 'rgba(255,255,255,0.98)' : 'rgba(8,14,24,0.97)',
+              borderBottom: isLight ? '1px solid rgba(0,0,0,0.08)' : '1px solid rgba(200,169,110,0.1)'
+            }}
           >
             <div className="flex flex-col gap-1 p-6">
               {navLinks.map((link) => (
@@ -129,8 +140,8 @@ export function Navbar({ onBookClick }: NavbarProps) {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-sm font-semibold tracking-widest uppercase py-3 transition-colors duration-200"
                   style={{
-                    color: 'rgba(240,237,232,0.65)',
-                    borderBottom: '1px solid rgba(255,255,255,0.05)',
+                    color: isLight ? '#0E1724' : '#F0EDE8',
+                    borderBottom: isLight ? '1px solid rgba(0,0,0,0.05)' : '1px solid rgba(255,255,255,0.05)',
                   }}
                 >
                   {link.name}

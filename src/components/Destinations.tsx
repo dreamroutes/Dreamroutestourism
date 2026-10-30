@@ -107,10 +107,10 @@ export function Destinations({ onItemClick, onBookClick }: { onItemClick?: (item
                         alt={dest.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-[#080E18]/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
                       <div className="absolute top-6 left-6">
-                        <div className="px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/30 text-accent text-[8px] font-bold uppercase tracking-widest">
+                        <div className="px-3 py-1 rounded-full bg-accent/20 backdrop-blur-md border border-accent/40 text-accent text-[8px] font-bold uppercase tracking-widest shadow-sm">
                           {dest.departureType}
                         </div>
                       </div>
@@ -118,23 +118,23 @@ export function Destinations({ onItemClick, onBookClick }: { onItemClick?: (item
                       <div className="absolute inset-0 p-8 flex flex-col justify-end">
                         <div className="flex items-center gap-2 mb-2">
                           <MapPin size={14} className="text-accent" />
-                          <span className="text-[10px] uppercase tracking-widest font-bold text-gray-300">{dest.country}</span>
+                          <span className="text-[10px] uppercase tracking-widest font-bold text-gray-200">{dest.country}</span>
                         </div>
-                        <h3 className="text-3xl font-bold mb-4">{dest.name}</h3>
+                        <h3 className="text-3xl font-bold mb-4 text-white">{dest.name}</h3>
 
                         <div className="flex items-center justify-between overflow-hidden">
                           <div className="space-y-1">
                             <p className="text-accent font-bold text-sm tracking-widest">AED {dest.price}</p>
                             <button
                               onClick={() => onItemClick?.(dest)}
-                              className="text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-accent transition-colors"
+                              className="text-[10px] font-bold uppercase tracking-widest text-white/70 hover:text-accent transition-colors"
                             >
                               More Information
                             </button>
                           </div>
                           <motion.div
                             onClick={onBookClick}
-                            className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary cursor-pointer hover:bg-accent transition-colors"
+                            className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#080E18] cursor-pointer hover:bg-accent transition-colors shadow-md"
                           >
                             <ArrowUpRight size={24} />
                           </motion.div>

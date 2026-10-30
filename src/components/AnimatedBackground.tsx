@@ -220,47 +220,67 @@ export function AnimatedBackground() {
     /* ═══ DRAW FUNCTIONS ════════════════════════════════ */
 
     const drawBg = () => {
+      const isLight = document.documentElement.classList.contains('light');
       const g = ctx.createLinearGradient(0,0,0,H);
-      g.addColorStop(0,  '#050B14');
-      g.addColorStop(0.5,'#080E18');
-      g.addColorStop(1,  '#060C15');
-      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      if (isLight) {
+        g.addColorStop(0,   '#FBF9F4');
+        g.addColorStop(0.4, '#F3EFE4');
+        g.addColorStop(1,   '#EAE2D2');
+      } else {
+        g.addColorStop(0,   '#050B14');
+        g.addColorStop(0.5, '#080E18');
+        g.addColorStop(1,   '#060C15');
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
     };
 
-    const drawOrbs = () => orbs.forEach(o => {
-      const breathe = Math.sin(time*o.spd*Math.PI*2000+o.ph)*0.015;
-      const cx = o.bx*W + Math.sin(time*o.spd*1500+o.ph)*W*0.04;
-      const cy = o.by*H + Math.cos(time*o.spd*1800+o.ph)*H*0.03;
-      const op = o.op+breathe;
-      const g  = ctx.createRadialGradient(cx,cy,0,cx,cy,o.r);
-      g.addColorStop(0,  `${o.color}${(op*1.5).toFixed(3)})`);
-      g.addColorStop(0.5,`${o.color}${op.toFixed(3)})`);
-      g.addColorStop(1,  `${o.color}0)`);
-      ctx.save(); ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(cx,cy,o.r,0,Math.PI*2);
-      ctx.fillStyle=g; ctx.fill(); ctx.restore();
-    });
+    const drawOrbs = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      orbs.forEach(o => {
+        const breathe = Math.sin(time*o.spd*Math.PI*2000+o.ph)*0.015;
+        const cx = o.bx*W + Math.sin(time*o.spd*1500+o.ph)*W*0.04;
+        const cy = o.by*H + Math.cos(time*o.spd*1800+o.ph)*H*0.03;
+        const op = (o.op+breathe) * (isLight ? 0.35 : 1);
+        const color = isLight ? 'rgba(225, 205, 160, ' : o.color;
+        const g  = ctx.createRadialGradient(cx,cy,0,cx,cy,o.r);
+        g.addColorStop(0,  `${color}${(op*1.5).toFixed(3)})`);
+        g.addColorStop(0.5,`${color}${op.toFixed(3)})`);
+        g.addColorStop(1,  `${color}0)`);
+        ctx.save(); ctx.globalAlpha=1;
+        ctx.beginPath(); ctx.arc(cx,cy,o.r,0,Math.PI*2);
+        ctx.fillStyle=g; ctx.fill(); ctx.restore();
+      });
+    };
 
-    const drawAurora = () => aurora.forEach(l => {
-      const g = ctx.createLinearGradient(0,0,0,H);
-      g.addColorStop(0,  'transparent');
-      g.addColorStop(0.3,`${l.color}${Math.round(l.opacity*255).toString(16).padStart(2,'0')}`);
-      g.addColorStop(0.6,'transparent');
-      g.addColorStop(1,  'transparent');
-      ctx.save();
-      ctx.beginPath();
-      for(let s=0;s<=80;s++){
-        const x=(s/80)*W;
-        const w = Math.sin(s/80*Math.PI*l.frequency+time*l.speed*6000+l.offset)*l.amplitude*H
-                 +Math.sin(s/80*Math.PI*l.frequency*1.7+time*l.speed*5000+l.offset+1)*l.amplitude*0.5*H;
-        const y=H*0.35+w;
-        s===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-      }
-      ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
-      ctx.fillStyle=g; ctx.fill(); ctx.restore();
-    });
+    const drawAurora = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      aurora.forEach(l => {
+        const g = ctx.createLinearGradient(0,0,0,H);
+        g.addColorStop(0,  'transparent');
+        const color = isLight ? 'rgba(215, 185, 130, ' : `${l.color}`;
+        const opacity = isLight ? l.opacity * 0.4 : l.opacity;
+        g.addColorStop(0.3, isLight ? `${color}${opacity})` : `${l.color}${Math.round(l.opacity*255).toString(16).padStart(2,'0')}`);
+        g.addColorStop(0.6,'transparent');
+        g.addColorStop(1,  'transparent');
+        ctx.save();
+        ctx.beginPath();
+        for(let s=0;s<=80;s++){
+          const x=(s/80)*W;
+          const w = Math.sin(s/80*Math.PI*l.frequency+time*l.speed*6000+l.offset)*l.amplitude*H
+                   +Math.sin(s/80*Math.PI*l.frequency*1.7+time*l.speed*5000+l.offset+1)*l.amplitude*0.5*H;
+          const y=H*0.35+w;
+          s===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+        ctx.fillStyle=g; ctx.fill(); ctx.restore();
+      });
+    };
 
     const drawStars = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      const starColor = isLight ? '#B48A45' : '#E8D5A8';
+      const lineColor = isLight ? '#C8A96E' : '#C8A96E';
       particles.forEach(p=>{
         p.x+=p.vx; p.y+=p.vy;
         if(p.x<0)p.x=W; if(p.x>W)p.x=0;
@@ -268,9 +288,9 @@ export function AnimatedBackground() {
         p.opacity+=p.opDir*0.003;
         if(p.opacity>0.75)p.opDir=-1;
         if(p.opacity<0.08)p.opDir=1;
-        ctx.save(); ctx.globalAlpha=p.opacity;
+        ctx.save(); ctx.globalAlpha = isLight ? p.opacity * 0.6 : p.opacity;
         ctx.beginPath(); ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
-        ctx.fillStyle='#E8D5A8'; ctx.fill(); ctx.restore();
+        ctx.fillStyle=starColor; ctx.fill(); ctx.restore();
       });
       // constellation lines
       const D=115;
@@ -279,103 +299,109 @@ export function AnimatedBackground() {
           const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
           const dist=Math.sqrt(dx*dx+dy*dy);
           if(dist<D){
-            ctx.save(); ctx.globalAlpha=(1-dist/D)*0.11;
+            ctx.save(); ctx.globalAlpha=(1-dist/D)*(isLight ? 0.08 : 0.11);
             ctx.beginPath();
             ctx.moveTo(particles[i].x,particles[i].y);
             ctx.lineTo(particles[j].x,particles[j].y);
-            ctx.strokeStyle='#C8A96E'; ctx.lineWidth=0.5; ctx.stroke(); ctx.restore();
+            ctx.strokeStyle=lineColor; ctx.lineWidth=0.5; ctx.stroke(); ctx.restore();
           }
         }
       }
     };
 
-    const drawShooters = () => shooters.forEach((s,idx)=>{
-      s.timer++;
-      if(!s.active){
-        if(s.timer>s.maxTimer){
-          s.active=true; s.timer=0;
-          s.x=Math.random()*W; s.y=Math.random()*H*0.4;
-          s.len=Math.random()*140+60; s.speed=Math.random()*6+4;
-          s.angle=(Math.random()*30+15)*Math.PI/180; s.opacity=0;
+    const drawShooters = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      shooters.forEach((s)=>{
+        s.timer++;
+        if(!s.active){
+          if(s.timer>s.maxTimer){
+            s.active=true; s.timer=0;
+            s.x=Math.random()*W; s.y=Math.random()*H*0.4;
+            s.len=Math.random()*140+60; s.speed=Math.random()*6+4;
+            s.angle=(Math.random()*30+15)*Math.PI/180; s.opacity=0;
+          }
+          return;
         }
-        return;
-      }
-      const travel=s.timer/60;
-      s.opacity=Math.min(1,travel*3)*Math.max(0,1-(travel-0.6)*4);
-      if(s.opacity<=0&&travel>0.6){ s.active=false; s.timer=0; s.maxTimer=Math.random()*600+300; return; }
-      const mx=Math.cos(s.angle)*s.speed, my=Math.sin(s.angle)*s.speed;
-      s.x+=mx; s.y+=my;
-      const tg=ctx.createLinearGradient(s.x-mx*s.len/s.speed,s.y-my*s.len/s.speed,s.x,s.y);
-      tg.addColorStop(0,'rgba(255,255,255,0)');
-      tg.addColorStop(1,`rgba(232,213,168,${s.opacity*0.9})`);
-      ctx.save(); ctx.globalAlpha=s.opacity;
-      ctx.beginPath();
-      ctx.moveTo(s.x-mx*s.len/s.speed,s.y-my*s.len/s.speed);
-      ctx.lineTo(s.x,s.y);
-      ctx.strokeStyle=tg; ctx.lineWidth=1.5; ctx.shadowBlur=8; ctx.shadowColor='#C8A96E'; ctx.stroke();
-      ctx.beginPath(); ctx.arc(s.x,s.y,1.5,0,Math.PI*2);
-      ctx.fillStyle='#fff'; ctx.shadowBlur=14; ctx.shadowColor='#E8D5A8'; ctx.fill();
-      ctx.restore();
-    });
-
-    const drawPlanes = () => planes.forEach((pl, idx) => {
-      const path = planePaths[idx];
-      pl.delay -= 16;
-      if (pl.delay > 0) return;
-
-      if (!pl.active) { pl.active = true; pl.t = 0; pl.trail = []; }
-
-      pl.t += pl.speed;
-      if (pl.t >= 1) {
-        pl.t = 0; pl.trail = [];
-        planePaths[idx] = generatePath();
-        pl.delay = 4000 + Math.random()*6000;
-        pl.active = false;
-        return;
-      }
-
-      const t = pl.t;
-      const {x0,y0,cx1,cy1,cx2,cy2,x1,y1} = path;
-      const px = bezierPoint(t,x0,cx1,cx2,x1);
-      const py = bezierPoint(t,y0,cy1,cy2,y1);
-      const dx = bezierDeriv(t,x0,cx1,cx2,x1);
-      const dy = bezierDeriv(t,y0,cy1,cy2,y1);
-      const angle = Math.atan2(dy, dx);
-
-      // push trail dot
-      pl.trail.push({ x:px, y:py, a:t });
-      if (pl.trail.length > pl.trailMax) pl.trail.shift();
-
-      // draw dashed contrail dots
-      pl.trail.forEach((dot, di) => {
-        if (di % 3 !== 0) return;
-        const ratio = di / pl.trail.length;
-        const r = ratio * 1.6;
-        const alpha = ratio * 0.4;
-        ctx.save();
-        ctx.globalAlpha = alpha;
+        const travel=s.timer/60;
+        s.opacity=Math.min(1,travel*3)*Math.max(0,1-(travel-0.6)*4);
+        if(s.opacity<=0&&travel>0.6){ s.active=false; s.timer=0; s.maxTimer=Math.random()*600+300; return; }
+        const mx=Math.cos(s.angle)*s.speed, my=Math.sin(s.angle)*s.speed;
+        s.x+=mx; s.y+=my;
+        const tg=ctx.createLinearGradient(s.x-mx*s.len/s.speed,s.y-my*s.len/s.speed,s.x,s.y);
+        tg.addColorStop(0,'rgba(255,255,255,0)');
+        tg.addColorStop(1,isLight ? `rgba(180,138,69,${s.opacity*0.8})` : `rgba(232,213,168,${s.opacity*0.9})`);
+        ctx.save(); ctx.globalAlpha=s.opacity;
         ctx.beginPath();
-        ctx.arc(dot.x, dot.y, r, 0, Math.PI*2);
-        ctx.fillStyle = '#E8D5A8';
-        ctx.fill();
+        ctx.moveTo(s.x-mx*s.len/s.speed,s.y-my*s.len/s.speed);
+        ctx.lineTo(s.x,s.y);
+        ctx.strokeStyle=tg; ctx.lineWidth=1.5; ctx.shadowBlur=8; ctx.shadowColor='#C8A96E'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(s.x,s.y,1.5,0,Math.PI*2);
+        ctx.fillStyle=isLight ? '#B48A45' : '#fff'; ctx.shadowBlur=14; ctx.shadowColor='#E8D5A8'; ctx.fill();
         ctx.restore();
       });
+    };
 
-      // draw plane
-      const fadeIn  = Math.min(1, t * 8);
-      const fadeOut = Math.max(0, 1 - (t - 0.88) * 8);
-      const plAlpha = fadeIn * fadeOut;
+    const drawPlanes = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      planes.forEach((pl, idx) => {
+        const path = planePaths[idx];
+        pl.delay -= 16;
+        if (pl.delay > 0) return;
 
-      ctx.save();
-      ctx.globalAlpha = plAlpha * 0.92;
-      ctx.translate(px, py);
-      ctx.rotate(angle);
-      ctx.fillStyle = '#F0EDE8';
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = '#C8A96E';
-      drawPlaneShape(ctx, pl.scale);
-      ctx.restore();
-    });
+        if (!pl.active) { pl.active = true; pl.t = 0; pl.trail = []; }
+
+        pl.t += pl.speed;
+        if (pl.t >= 1) {
+          pl.t = 0; pl.trail = [];
+          planePaths[idx] = generatePath();
+          pl.delay = 4000 + Math.random()*6000;
+          pl.active = false;
+          return;
+        }
+
+        const t = pl.t;
+        const {x0,y0,cx1,cy1,cx2,cy2,x1,y1} = path;
+        const px = bezierPoint(t,x0,cx1,cx2,x1);
+        const py = bezierPoint(t,y0,cy1,cy2,y1);
+        const dx = bezierDeriv(t,x0,cx1,cx2,x1);
+        const dy = bezierDeriv(t,y0,cy1,cy2,y1);
+        const angle = Math.atan2(dy, dx);
+
+        // push trail dot
+        pl.trail.push({ x:px, y:py, a:t });
+        if (pl.trail.length > pl.trailMax) pl.trail.shift();
+
+        // draw dashed contrail dots
+        pl.trail.forEach((dot, di) => {
+          if (di % 3 !== 0) return;
+          const ratio = di / pl.trail.length;
+          const r = ratio * 1.6;
+          const alpha = ratio * (isLight ? 0.3 : 0.4);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, r, 0, Math.PI*2);
+          ctx.fillStyle = isLight ? '#B48A45' : '#E8D5A8';
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // draw plane
+        const fadeIn  = Math.min(1, t * 8);
+        const fadeOut = Math.max(0, 1 - (t - 0.88) * 8);
+        const plAlpha = fadeIn * fadeOut;
+
+        ctx.save();
+        ctx.globalAlpha = plAlpha * 0.92;
+        ctx.translate(px, py);
+        ctx.rotate(angle);
+        ctx.fillStyle = isLight ? '#47361E' : '#F0EDE8';
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = isLight ? 'rgba(200,169,110,0.5)' : '#C8A96E';
+        drawPlaneShape(ctx, pl.scale);
+        ctx.restore();
+      });
+    };
 
     const drawCompasses = () => compasses.forEach(c => {
       c.rot += c.speed * 16;

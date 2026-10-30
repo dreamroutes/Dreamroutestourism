@@ -1,9 +1,12 @@
 import { Instagram, Twitter, Facebook, ArrowRight } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 export function Footer() {
   const { data } = useData();
+  const { theme } = useTheme();
   const socials = data?.settings.socials;
+  const isLight = theme === 'light';
 
   const socialIcons = [
     { Icon: Instagram, href: socials?.instagram },
@@ -14,10 +17,12 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="pt-20 pb-12 relative z-10"
+      className="pt-20 pb-12 relative z-10 transition-colors duration-300"
       style={{
-        background: 'linear-gradient(180deg, rgba(10, 18, 30, 0.96) 0%, rgba(6, 11, 19, 0.99) 100%)',
-        borderTop: '1px solid rgba(200, 169, 110, 0.3)',
+        background: isLight
+          ? 'linear-gradient(180deg, rgba(248, 245, 238, 0.98) 0%, rgba(235, 228, 215, 0.99) 100%)'
+          : 'linear-gradient(180deg, rgba(10, 18, 30, 0.96) 0%, rgba(6, 11, 19, 0.99) 100%)',
+        borderTop: isLight ? '1px solid rgba(200, 169, 110, 0.35)' : '1px solid rgba(200, 169, 110, 0.3)',
         backdropFilter: 'blur(20px)',
       }}
     >
@@ -31,10 +36,10 @@ export function Footer() {
                 src={data?.settings.logo || '/logo.png'}
                 alt={data?.settings.siteName || 'Dream Routes Tourism'}
                 className="h-11 w-auto object-contain"
-                style={{ background: 'white', padding: '5px', borderRadius: '8px' }}
+                style={{ background: 'white', padding: '5px', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}
               />
             </div>
-            <p className="text-base max-w-sm leading-relaxed font-normal mb-8 text-[#E2E8F0]">
+            <p className={`text-base max-w-sm leading-relaxed font-normal mb-8 ${isLight ? 'text-[#334155]' : 'text-[#E2E8F0]'}`}>
               {data?.settings.description}
             </p>
             <div className="flex gap-3">
@@ -46,9 +51,9 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5"
                   style={{
-                    border: '1px solid rgba(200, 169, 110, 0.45)',
-                    color: '#E8D5A8',
-                    background: 'rgba(200, 169, 110, 0.12)',
+                    border: isLight ? '1px solid rgba(200, 169, 110, 0.5)' : '1px solid rgba(200, 169, 110, 0.45)',
+                    color: isLight ? '#B48A45' : '#E8D5A8',
+                    background: isLight ? 'rgba(200, 169, 110, 0.15)' : 'rgba(200, 169, 110, 0.12)',
                   }}
                   onMouseEnter={e => {
                     const el = e.currentTarget as HTMLAnchorElement;
@@ -58,9 +63,9 @@ export function Footer() {
                   }}
                   onMouseLeave={e => {
                     const el = e.currentTarget as HTMLAnchorElement;
-                    el.style.background = 'rgba(200, 169, 110, 0.12)';
-                    el.style.color = '#E8D5A8';
-                    el.style.borderColor = 'rgba(200, 169, 110, 0.45)';
+                    el.style.background = isLight ? 'rgba(200, 169, 110, 0.15)' : 'rgba(200, 169, 110, 0.12)';
+                    el.style.color = isLight ? '#B48A45' : '#E8D5A8';
+                    el.style.borderColor = isLight ? 'rgba(200, 169, 110, 0.5)' : 'rgba(200, 169, 110, 0.45)';
                   }}
                 >
                   <Icon size={18} />
@@ -72,7 +77,7 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h4
-              className="text-xs font-bold uppercase tracking-widest mb-6 text-[#E8D5A8]"
+              className={`text-xs font-bold uppercase tracking-widest mb-6 ${isLight ? 'text-[#B48A45]' : 'text-[#E8D5A8]'}`}
               style={{ letterSpacing: '0.18em' }}
             >
               Quick Links
@@ -88,7 +93,9 @@ export function Footer() {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="text-xs uppercase tracking-widest font-medium transition-colors duration-200 inline-block text-[#CBD5E1] hover:text-[#E8D5A8]"
+                    className={`text-xs uppercase tracking-widest font-medium transition-colors duration-200 inline-block ${
+                      isLight ? 'text-[#475569] hover:text-[#B48A45]' : 'text-[#CBD5E1] hover:text-[#E8D5A8]'
+                    }`}
                   >
                     {item.name}
                   </a>
@@ -100,12 +107,12 @@ export function Footer() {
           {/* Newsletter */}
           <div>
             <h4
-              className="text-xs font-bold uppercase tracking-widest mb-6 text-[#E8D5A8]"
+              className={`text-xs font-bold uppercase tracking-widest mb-6 ${isLight ? 'text-[#B48A45]' : 'text-[#E8D5A8]'}`}
               style={{ letterSpacing: '0.18em' }}
             >
               Newsletter
             </h4>
-            <p className="text-sm mb-6 font-normal leading-relaxed text-[#E2E8F0]">
+            <p className={`text-sm mb-6 font-normal leading-relaxed ${isLight ? 'text-[#334155]' : 'text-[#E2E8F0]'}`}>
               Subscribe for secret travel deals and curated tour itineraries.
             </p>
             <div className="relative">
@@ -114,12 +121,12 @@ export function Footer() {
                 placeholder="Your email address"
                 className="w-full rounded-full py-3.5 pl-5 pr-14 text-sm focus:outline-none transition-colors"
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(200, 169, 110, 0.35)',
-                  color: '#FFFFFF',
+                  background: isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.08)',
+                  border: isLight ? '1px solid rgba(200, 169, 110, 0.45)' : '1px solid rgba(200, 169, 110, 0.35)',
+                  color: isLight ? '#0E1724' : '#FFFFFF',
                 }}
-                onFocus={e => (e.currentTarget.style.borderColor = '#E8D5A8')}
-                onBlur={e => (e.currentTarget.style.borderColor = 'rgba(200, 169, 110, 0.35)')}
+                onFocus={e => (e.currentTarget.style.borderColor = isLight ? '#B48A45' : '#E8D5A8')}
+                onBlur={e => (e.currentTarget.style.borderColor = isLight ? 'rgba(200, 169, 110, 0.45)' : 'rgba(200, 169, 110, 0.35)')}
               />
               <button
                 aria-label="Subscribe"
@@ -135,9 +142,9 @@ export function Footer() {
         {/* Bottom bar */}
         <div
           className="pt-8 flex flex-col md:flex-row justify-between items-center gap-5"
-          style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}
+          style={{ borderTop: isLight ? '1px solid rgba(0, 0, 0, 0.08)' : '1px solid rgba(255, 255, 255, 0.1)' }}
         >
-          <p className="text-xs tracking-widest uppercase font-normal text-[#94A3B8]">
+          <p className={`text-xs tracking-widest uppercase font-normal ${isLight ? 'text-[#64748B]' : 'text-[#94A3B8]'}`}>
             © {new Date().getFullYear()} Dream Route Tourism LLC. All rights reserved.
           </p>
           <div className="flex gap-8">
@@ -145,7 +152,9 @@ export function Footer() {
               <a
                 key={t}
                 href="#"
-                className="text-xs tracking-widest uppercase transition-colors duration-200 text-[#94A3B8] hover:text-[#E8D5A8]"
+                className={`text-xs tracking-widest uppercase transition-colors duration-200 ${
+                  isLight ? 'text-[#64748B] hover:text-[#B48A45]' : 'text-[#94A3B8] hover:text-[#E8D5A8]'
+                }`}
               >
                 {t}
               </a>

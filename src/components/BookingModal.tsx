@@ -112,12 +112,12 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm text-text/60 flex items-center gap-2"><MapPin size={14} /> Destination</label>
-                      <select name="destination" className="w-full bg-text/5 border border-text/10 rounded-lg px-4 py-3 text-text focus:outline-none focus:border-accent transition-colors appearance-none">
-                        <option value="">Select Destination</option>
+                      <select name="destination" className="w-full bg-text/5 border border-text/10 rounded-lg px-4 py-3 text-text focus:outline-none focus:border-accent transition-colors">
+                        <option value="" className="bg-surface text-text">Select Destination</option>
                         {data?.destinations.map(d => (
-                          <option key={d.id} value={d.name}>{d.name}, {d.country}</option>
+                          <option key={d.id} value={d.name} className="bg-surface text-text">{d.name}, {d.country}</option>
                         ))}
-                        <option value="other">Other / Custom</option>
+                        <option value="other" className="bg-surface text-text">Other / Custom</option>
                       </select>
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-accent text-primary py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-white transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-accent text-[#080E18] py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-white transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
                   >
                     {isSubmitting ? "Sending..." : "Request Booking"}
                   </button>
