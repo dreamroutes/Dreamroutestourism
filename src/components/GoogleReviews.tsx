@@ -5,63 +5,19 @@ import { useData, Review } from '../contexts/DataContext';
 
 export function GoogleReviews() {
   const { data } = useData();
-  const reviews: Review[] = data?.reviews || [
-    {
-      id: "rev-1",
-      name: "Sarah Jenkins",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
-      rating: 5,
-      date: "2 days ago",
-      badge: "Local Guide • 42 reviews",
-      service: "VIP Yacht Charter",
-      comment: "Absolutely incredible experience with Dream Routes Tourism! We booked the VIP Yacht Cruise around Dubai Marina for my birthday. The crew was super attentive, the yacht was spotless, and the views at sunset were breathtaking. Highly recommend!"
-    },
-    {
-      id: "rev-2",
-      name: "Marcus Vance",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
-      rating: 5,
-      date: "1 week ago",
-      badge: "Local Guide • 18 reviews",
-      service: "Desert Safari & BBQ",
-      comment: "The Desert Safari package exceeded all expectations! Quad biking on the dunes, camel riding, and an amazing BBQ dinner under the stars with live Tanoura dancing. The driver picked us up right from our hotel on time. 10/10 service!"
-    },
-    {
-      id: "rev-3",
-      name: "Elena Rostova",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-      rating: 5,
-      date: "2 weeks ago",
-      badge: "Verified Reviewer",
-      service: "Abu Dhabi City Tour",
-      comment: "Booked our Abu Dhabi City Tour with Dream Routes. Our guide was extremely knowledgeable, friendly, and gave us plenty of time to explore the Sheikh Zayed Grand Mosque. Seamless booking on WhatsApp too!"
-    },
-    {
-      id: "rev-4",
-      name: "Tariq Al-Mansoor",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
-      rating: 5,
-      date: "3 weeks ago",
-      badge: "Local Guide • 64 reviews",
-      service: "Burj Khalifa & Visa Services",
-      comment: "Best travel agency in Dubai! They handled our entire family's visa, hotel stays, and Burj Khalifa fast-track tickets. Very transparent pricing with zero hidden fees. Will definitely use Dream Routes Tourism again!"
-    },
-    {
-      id: "rev-5",
-      name: "David & Chloe Miller",
-      avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=200&auto=format&fit=crop",
-      rating: 5,
-      date: "1 month ago",
-      badge: "Verified Reviewer",
-      service: "Helicopter Aerial Tour",
-      comment: "Unforgettable honeymoon experience! The private helicopter tour over Palm Jumeirah was surreal. Thank you to the Dream Routes team for making our trip to Dubai memories that will last a lifetime."
-    }
-  ];
+  const reviews: Review[] = data?.reviews ?? [];
+  const overallRating =
+    data?.reviewsMeta?.rating ??
+    (reviews.length > 0
+      ? Number((reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length).toFixed(1))
+      : 4.9);
+  const totalReviews = data?.reviewsMeta?.totalReviews ?? reviews.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Auto-play carousel every 5 seconds
   React.useEffect(() => {
+    if (reviews.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % reviews.length);
     }, 5000);
@@ -69,10 +25,12 @@ export function GoogleReviews() {
   }, [reviews.length]);
 
   const nextSlide = () => {
+    if (reviews.length === 0) return;
     setCurrentIndex((prev) => (prev + 1) % reviews.length);
   };
 
   const prevSlide = () => {
+    if (reviews.length === 0) return;
     setCurrentIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
 
@@ -109,14 +67,16 @@ export function GoogleReviews() {
           <div className="bg-surface border border-text/10 rounded-3xl p-6 flex items-center gap-6 shadow-xl backdrop-blur-xl">
             <div className="text-center border-r border-text/10 pr-6">
               <div className="text-4xl font-extrabold text-text flex items-center gap-1">
-                4.8
+                {overallRating}
               </div>
               <div className="flex items-center gap-1 text-yellow-400 mt-1">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={14} fill="currentColor" />
                 ))}
               </div>
-              <span className="text-[10px] text-text/60 mt-1 block">Based on Google Reviews</span>
+              <span className="text-[10px] text-text/60 mt-1 block">
+                {totalReviews > 0 ? `Based on ${totalReviews} Google Reviews` : 'Based on Google Reviews'}
+              </span>
             </div>
 
             <div className="space-y-2">
@@ -156,8 +116,9 @@ export function GoogleReviews() {
           </div>
 
           {/* Cards Container */}
+          {reviews.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[0, 1, 2].map((offset) => {
+            {Array.from({ length: Math.min(3, reviews.length) }, (_, offset) => {
               const reviewIndex = (currentIndex + offset) % reviews.length;
               const review = reviews[reviewIndex];
               return (
@@ -174,15 +135,22 @@ export function GoogleReviews() {
                   <div>
                     {/* User Profile Header */}
                     <div className="flex items-center gap-4 mb-6">
-                      <img
-                        src={review.avatar}
-                        alt={review.name}
-                        className="w-12 h-12 rounded-full object-cover border border-text/15"
-                      />
+                      {review.avatar ? (
+                        <img
+                          src={review.avatar}
+                          alt={review.name}
+                          referrerPolicy="no-referrer"
+                          className="w-12 h-12 rounded-full object-cover border border-text/15 shrink-0"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 rounded-full bg-accent/20 text-accent font-bold flex items-center justify-center border border-accent/30 shrink-0">
+                          {review.name.charAt(0).toUpperCase()}
+                        </div>
+                      )}
                       <div>
                         <h4 className="text-base font-bold text-text flex items-center gap-1.5">
                           {review.name}
-                          <CheckCircle2 size={14} className="text-blue-500" />
+                          <CheckCircle2 size={14} className="text-blue-500 shrink-0" />
                         </h4>
                         <span className="text-[11px] text-text/60 block font-light">{review.badge}</span>
                       </div>
@@ -196,7 +164,7 @@ export function GoogleReviews() {
                         ))}
                       </div>
                       <span className="text-[10px] uppercase tracking-wider font-bold text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-                        {review.service}
+                        {review.service === 'General' ? 'Google Review' : review.service}
                       </span>
                     </div>
 
@@ -208,15 +176,27 @@ export function GoogleReviews() {
 
                   {/* Footer Stats & Date */}
                   <div className="pt-4 border-t border-text/10 flex items-center justify-between text-xs text-text/50">
-                    <span className="flex items-center gap-1 text-emerald-500 font-medium">
-                      <ThumbsUp size={12} /> Posted on Google
-                    </span>
+                    {review.link ? (
+                      <a
+                        href={review.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-emerald-500 font-medium hover:underline"
+                      >
+                        <ThumbsUp size={12} /> Posted on Google
+                      </a>
+                    ) : (
+                      <span className="flex items-center gap-1 text-emerald-500 font-medium">
+                        <ThumbsUp size={12} /> Posted on Google
+                      </span>
+                    )}
                     <span>{review.date}</span>
                   </div>
                 </motion.div>
               );
             })}
           </div>
+          )}
         </div>
 
         {/* View All on Google CTA */}

@@ -1,215 +1,251 @@
 {
-  "settings": {
-    "siteName": "Dream Routes Tourism",
-    "description": "Your ultimate partner for travel and tourism in the UAE. Limited-time deals on Dubai City Tours and Luxury Yacht Charters. Save up to 20%.",
-    "currency": "AED",
-    "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c",
-    "logo": "/logo.png",
-    "socials": {
-      "instagram": "https://www.instagram.com/dreamroutestourism/",
-      "facebook": "https://www.facebook.com/profile.php?id=61556768529484",
-      "tiktok": "https://www.tiktok.com/@dreamroutestourism",
-      "linkedin": "https://linkedin.com"
-    },
-    "popup": {
-      "enabled": true,
-      "title": "Exclusive Dubai Offer",
-      "description": "Book any Yacht Charter today and get a complimentary Desert Safari experience! Limited slots available.",
-      "image": "https://images.unsplash.com/photo-1542401886-65d6c61db217"
-    },
-    "seo": {
-      "title": "Dream Routes Tourism - Best Tour Packages, Dubai City Tours",
-      "description": "Your ultimate partner for travel and tourism in the UAE. Discover Dubai Marina cruises, Desert Safaris, and luxury yacht charters.",
-      "keywords": "Dubai tours, Yacht Charter Dubai, Desert Safari, UAE travel agency, Dream Routes"
-    }
-  },
-  "services": [
+  "reviews": [
     {
-      "id": "1",
-      "title": "Yacht Tours – Shared & Private",
-      "description": "Sail the Dubai Marina or The Palm on a luxury yacht — available as shared or private charters.",
-      "details": "Experience the ultimate luxury with our yacht tours. Whether you're looking for a romantic sunset cruise or a lively party with friends, our yachts offer the perfect setting. Available for shared or private charters, each tour includes professional crew and premium amenities.",
-      "image": "/uploads/1788425331159-dream_routes_uae_tourist_visa_card.png",
-      "price": 299
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tGRVpHNUJiVkF5VUVjMFdUbHBZVFJxZEdZM1QxRRAB",
+      "name": "Fatima Bux",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIjreJhvvkTNO8pcQ9GEu7-XoAqqeWKcPFAxDTgcwNfNma0qQ=s64-c-rp-mo-ba12-br100",
+      "rating": 5,
+      "date": "3 months ago",
+      "badge": "Local Guide • 13 reviews",
+      "service": "Google",
+      "comment": "This company gave me the best experience booking with ease. He helped me a lot throughout the way gave me the best advice and the entire booking was a great experience. My Paris trip was lovely thanks to this company",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tGRVpHNUJiVkF5VUVjMFdUbHBZVFJxZEdZM1QxRRAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOkFEZG5BbVAyUEc0WTlpYTRqdGY3T1E%7C%7C?hl=en-US"
     },
     {
-      "id": "2",
-      "title": "Desert Safari Experiences",
-      "description": "Ride into the golden dunes with thrilling safaris, cultural shows, BBQ dinners, and private setups.",
-      "details": "Discover the magic of the Arabian desert with our safari experiences. From adrenaline-pumping dune bashing to serene camel treks and traditional Bedouin camp performances, we provide an authentic desert adventure followed by a gourmet BBQ dinner under the stars.",
-      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
-      "price": 150
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21aMWJYQXlWbGgwWjFKNVRsSTFjMjVxYlVweWFIYxAB",
+      "name": "Anum Naz",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjV1rcgF3cXLakg6ugTN0F7FAjgPPdD-aB73rc9tAqN-sZZ6vbvX=s64-c-rp-mo-ba12-br100",
+      "rating": 5,
+      "date": "3 months ago",
+      "badge": "Local Guide • 13 reviews",
+      "service": "Google",
+      "comment": "I GOT MY MOTHER IN LAW SINGLE ENTRY VISA JUST IN 2 HOURS THANKYOU \"apekshya\" CUSTOMER SERVICE AGENT FOR YOUR EFFORT AND QUICK RESPONSE.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21aMWJYQXlWbGgwWjFKNVRsSTFjMjVxYlVweWFIYxAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOmZ1bXAyVlh0Z1J5TlI1c25qbUpyaHc%7C%7C?hl=en-US"
     },
     {
-      "id": "3",
-      "title": "Dubai & Abu Dhabi City Tours",
-      "description": "Discover the icons and hidden gems with guided full-day or half-day city tours.",
-      "details": "Join our expert guides as we explore the architectural marvels and rich heritage of Dubai and Abu Dhabi. Visit the Burj Khalifa, Sheikh Zayed Grand Mosque, and the charming old souks. Available as full-day or half-day excursions tailored to your interests.",
-      "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c",
-      "price": 199
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21sUlduQXRhRGxETW10M2RWWkViWFpvWDFGZlIzYxAB",
+      "name": "Ibrahim Patel",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocJfQFM6R5UEeqRwPRmMaP1PfQB3Bfax6isexDflcVosoWhnzA=s64-c-rp-mo-br100",
+      "rating": 5,
+      "date": "10 months ago",
+      "badge": "Google Reviewer • 1 reviews",
+      "service": "Google",
+      "comment": "Our family trip to Dubai was just amazing. It was well planned and smoothly handled as the team did not put us in any hurry. We felt so comfortable right from planning to everything that came after. The trip wouldn't have been good as it was without the team's professional execution of Dream Route Tourism.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21sUlduQXRhRGxETW10M2RWWkViWFpvWDFGZlIzYxAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOmlRWnAtaDlDMmt3dVZEbXZoX1FfR3c%7C%7C?hl=en-US"
     },
     {
-      "id": "4",
-      "title": "Dubai Views & Sky Experiences",
-      "description": "Capture Dubai from above — at the Burj Khalifa, Frame, Sky Views, or a hot air balloon.",
-      "details": "See the world from a different perspective. Our sky experiences take you to the highest observation decks and offer breathtaking aerial views of the city. Perfect for photography enthusiasts and those looking for a truly unforgettable experience.",
-      "image": "https://images.unsplash.com/photo-1526495124232-a04e1849168c",
-      "price": 250
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25wT05FSkVWbGRJY2toNFFuUnJUbFpCZW1oSGRVRRAB",
+      "name": "Asma Liaqat",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocI-UIvpFI27Zi6MzmGiedAWuGzTLnFXYj-zZ6Hfa0ZWLYQAPQ=s64-c-rp-mo-br100",
+      "rating": 5,
+      "date": "10 months ago",
+      "badge": "Google Reviewer • 2 reviews",
+      "service": "Google",
+      "comment": "I had a great experience with Dream Routes Tourism. The team was very professional, friendly, and helpful throughout the trip. Everything was well organized, and they made the journey smooth and enjoyable. I really appreciated their attention to detail and customer care. I would definitely recommend Dream Routes to anyone looking for a reliable and enjoyable travel experience.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25wT05FSkVWbGRJY2toNFFuUnJUbFpCZW1oSGRVRRAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOnpONEJEVldIckh4QnRrTlZBemhHdUE%7C%7C?hl=en-US"
     },
     {
-      "id": "5",
-      "title": "Adventure & Extreme Activities",
-      "description": "Skydiving, ziplining, jetskiing & more - for the adrenaline junkie in you.",
-      "details": "For those who crave excitement, our adventure packages offer the thrill of a lifetime. From skydiving over the Palm Jumeirah to ziplining through the city and high-speed jetskiing, we have something for every adrenaline seeker.",
-      "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401",
-      "price": 500
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21aM2EwaFlUSE5aTUZOV2NYbEpOMDR6UzNkS1NVRRAB",
+      "name": "Tufail Alam",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIDYns3i5QFq5Or9y61c05pbXEm_k4aeIO9d5C2MFksFXIb8w=s64-c-rp-mo-br100",
+      "rating": 5,
+      "date": "9 months ago",
+      "badge": "Google Reviewer • 4 reviews",
+      "service": "Google",
+      "comment": "We had an amazing experience with this tour company in Dubai. The guides were friendly and knowledgeable, everything was well-organized, and the transportation was comfortable. Truly a stress-free and enjoyable tour. The desert safari was the highlight of our trip! Highly recommend their services to anyone visiting Dubai.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21aM2EwaFlUSE5aTUZOV2NYbEpOMDR6UzNkS1NVRRAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOmZ3a0hYTHNZMFNWcXlJN04zS3dKSUE%7C%7C?hl=en-US"
     },
     {
-      "id": "6",
-      "title": "MICE Services",
-      "description": "Incentive Travel, Travel & Logistics Management, and End-to-End Event Planning.",
-      "details": "We specialize in corporate travel and event management. From organizing large-scale conferences to intimate incentive trips, our team handles all logistics, including transport, accommodation, and high-end event planning to ensure a seamless experience.",
-      "image": "https://images.unsplash.com/photo-1511578314322-379afb476865",
-      "price": 1000
-    }
-  ],
-  "destinations": [
-    {
-      "id": "1",
-      "name": "Dubai Marina",
-      "country": "UAE",
-      "departureType": "flexible",
-      "details": "Explore the stunning Dubai Marina, the world's largest man-made marina. Enjoy a luxury yacht cruise, walk along the Marina Walk, and dine at world-class restaurants with breathtaking skyline views.",
-      "price": 299,
-      "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2t4a1NWVmtaUzAxWDJ4aFJrUnVOVTF1ZUZad1RFRRAB",
+      "name": "sahista Patel",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLWv-Wf1l9HN6mO9licVY-eFLRaKuIXjQ9SlKMSoCXZzRui2Q=s64-c-rp-mo-br100",
+      "rating": 5,
+      "date": "10 months ago",
+      "badge": "Google Reviewer • 1 reviews",
+      "service": "Google",
+      "comment": "Best trip planners pocket friendly packages and very well behaved staff",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2t4a1NWVmtaUzAxWDJ4aFJrUnVOVTF1ZUZad1RFRRAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOkxkSVVkZS01X2xhRkRuNU1ueFZwTEE%7C%7C?hl=en-US"
     },
     {
-      "id": "2",
-      "name": "Burj Khalifa",
-      "country": "UAE",
-      "departureType": "fixed",
-      "details": "Visit the iconic Burj Khalifa, the tallest building in the world. Experience the 'At the Top' observation deck for unparalleled views of Dubai and witness the spectacular Dubai Fountain show from above.",
-      "price": 250,
-      "image": "https://images.unsplash.com/photo-1526495124232-a04e1849168c"
-    },
-    {
-      "id": "3",
-      "name": "Desert Safari",
-      "country": "UAE",
-      "departureType": "flexible",
-      "details": "Experience the thrill of the Arabian desert with a sunset safari. Activities include dune bashing, camel riding, sandboarding, and a traditional BBQ dinner with live cultural performances under the stars.",
-      "price": 150,
-      "image": "https://images.unsplash.com/photo-1542401886-65d6c61db217"
-    },
-    {
-      "id": "4",
-      "name": "Abu Dhabi",
-      "country": "UAE",
-      "departureType": "fixed",
-      "details": "Discover the capital of the UAE. Visit the breathtaking Sheikh Zayed Grand Mosque, the Louvre Abu Dhabi, and the luxurious Emirates Palace. A perfect blend of culture, history, and modern luxury.",
-      "price": 199,
-      "image": "https://images.unsplash.com/photo-1512632578888-169bbbc64f33"
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21aWWVVbFNNa1p0VFdWVlpqQkZRM1EwWTBzeGEzYxAB",
+      "name": "Rahul Yadav",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjXP3iCInaym97awEOhM-snXvWe85NiTgvmrW1DUi3nG6o_Gaz2uUQ=s64-c-rp-mo-ba12-br100",
+      "rating": 4,
+      "date": "Edited 7 months ago",
+      "badge": "Local Guide • 37 reviews",
+      "service": "Google",
+      "comment": "Great option for tour packages affordable packages they offer realiable support team.",
+      "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21aWWVVbFNNa1p0VFdWVlpqQkZRM1EwWTBzeGEzYxAB!2m1!1s0x0:0xc7e60c3c375eb2a3!3m1!1s2@1:CAIQACodChtycF9oOmZYeUlSMkZtTWVVZjBFQ3Q0Y0sxa3c%7C%7C?hl=en-US"
     }
   ],
   "packages": [
     {
       "id": "1",
-      "title": "Luxury Yacht Escape",
-      "location": "Dubai Marina",
-      "departureType": "flexible",
-      "details": "The ultimate luxury experience. A 4-hour private yacht charter through Dubai Marina and around the Palm Jumeirah. Includes professional crew, refreshments, and an optional BBQ on board.",
+      "image": "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13",
       "price": 2999,
-      "image": "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13"
+      "title": "Luxury Yacht Escape",
+      "details": "The ultimate luxury experience. A 4-hour private yacht charter through Dubai Marina and around the Palm Jumeirah. Includes professional crew, refreshments, and an optional BBQ on board.",
+      "location": "Dubai Marina",
+      "departureType": "flexible"
     },
     {
       "id": "2",
+      "image": "https://images.unsplash.com/photo-1542401886-65d6c61db217",
+      "price": 150,
       "title": "Desert Safari & BBQ",
-      "location": "Dubai Desert",
-      "departureType": "flexible",
       "details": "Our most popular package. Includes 4x4 dune bashing, camel rides, henna painting, shisha, and a lavish 5-star BBQ dinner with Tanoura and Belly Dance shows in a traditional desert camp.",
-      "price": 350,
-      "image": "https://images.unsplash.com/photo-1542401886-65d6c61db217"
+      "location": "Dubai Desert",
+      "departureType": "flexible"
     },
     {
       "id": "3",
-      "title": "Abu Dhabi City Tour",
-      "location": "Abu Dhabi",
-      "departureType": "fixed",
-      "details": "A comprehensive full-day guided tour of Abu Dhabi. Highlights include the Grand Mosque, Heritage Village, Date Market, and a photo stop at Ferrari World and Yas Island.",
+      "image": "https://images.unsplash.com/photo-1512632578888-169bbbc64f33",
       "price": 450,
-      "image": "https://images.unsplash.com/photo-1512632578888-169bbbc64f33"
+      "title": "Abu Dhabi City Tour",
+      "details": "A comprehensive full-day guided tour of Abu Dhabi. Highlights include the Grand Mosque, Heritage Village, Date Market, and a photo stop at Ferrari World and Yas Island.",
+      "location": "Abu Dhabi",
+      "departureType": "fixed"
     },
     {
       "id": "4",
-      "title": "Burj Khalifa at the Top",
-      "location": "Downtown Dubai",
-      "departureType": "fixed",
-      "details": "Get the best views of Dubai. This package includes fast-track entry to the 124th and 125th floors of the Burj Khalifa, followed by a delicious 3-course dinner at the Dubai Mall overlooking the fountains.",
+      "image": "https://images.unsplash.com/photo-1526495124232-a04e1849168c",
       "price": 399,
-      "image": "https://images.unsplash.com/photo-1526495124232-a04e1849168c"
+      "title": "Burj Khalifa at the Top",
+      "details": "Get the best views of Dubai. This package includes fast-track entry to the 124th and 125th floors of the Burj Khalifa, followed by a delicious 3-course dinner at the Dubai Mall overlooking the fountains.",
+      "location": "Downtown Dubai",
+      "departureType": "fixed"
     }
   ],
+  "services": [
+    {
+      "id": "1",
+      "image": "/uploads/1795510481503-visa-approved.jpg",
+      "price": 350,
+      "title": "Visa ",
+      "details": "Get your UAE entry visa processed smoothly without complicated paperwork. We handle short-term tourist visas, multi-entry travel options, and quick renewals. Includes complete document guidance, dedicated assistance, and rapid approval updates.",
+      "description": "Fast, hassle-free 30-day and 60-day UAE tourist visa processing for individuals and families."
+    },
+    {
+      "id": "2",
+      "image": "/uploads/1795510494829-Gemini_Generated_Image_qvqkpvqvqkpvqvqk.jfif",
+      "price": 150,
+      "title": "Flight Booking",
+      "details": "Discover the magic of the Arabian desert with our safari experiences. From adrenaline-pumping dune bashing to serene camel treks and traditional Bedouin camp performances, we provide an authentic desert adventure followed by a gourmet BBQ dinner under the stars.",
+      "description": "Ride into the golden dunes with thrilling safaris, cultural shows, BBQ dinners, and private setups."
+    },
+    {
+      "id": "3",
+      "image": "/uploads/1795511305938-Gemini_Generated_Image-(6).jpeg",
+      "price": 199,
+      "title": "Hotel Booking",
+      "details": "Unlock exclusive deals on accommodations tailored to your budget and travel style. From luxury 5-star beachfront resorts in Dubai to cozy boutique hotels worldwide, we manage your reservations with price matching, flexible check-in options, room upgrades, and special amenity requests.",
+      "description": "Find and reserve top-rated hotels, luxury resorts, and boutique stays across the UAE and worldwide."
+    },
+    {
+      "id": "4",
+      "image": "/uploads/1795510507409-travel-collage.jpg",
+      "price": 250,
+      "title": "Tour Packages",
+      "details": "Experience hassle-free travel with our comprehensive tour packages. Whether you want an action-packed week in the UAE or a custom international holiday, our packages include guided sightseeing, private transfers, top attraction entries, and personalized itineraries designed around your preferences.",
+      "description": "Explore curated multi-day travel itineraries and localized city sightseeing packages tailored for families, couples, and group trips."
+    },
+    {
+      "id": "5",
+      "image": "/uploads/1795510523099-1788425331159-dream_routes_uae_tourist_visa_card.png",
+      "price": 500,
+      "title": "Global Visa Support",
+      "details": "Simplify your international travel plans with expert visa assistance. We provide end-to-end support, including document verification, appointment scheduling, application preparation, and cover letter guidance to ensure maximum approval rates for your global trips.",
+      "description": "Professional guidance and document processing for Schengen, US, UK, Canada, and worldwide tourist & business visas."
+    },
+    {
+      "id": "6",
+      "image": "/uploads/1795510575394-Gemini_Generated_Image.jpeg",
+      "price": 1000,
+      "title": "MICE Services",
+      "details": "We specialize in corporate travel and end-to-end event management. From organizing large-scale international conferences to intimate incentive trips, our team handles all logistics—including group flights, luxury transport, venue bookings, accommodation, and high-end event planning to ensure a seamless execution.",
+      "description": "Meetings, Incentives, Conferences, and Exhibitions — complete corporate travel and event logistics."
+    }
+  ],
+  "settings": {
+    "seo": {
+      "title": "Best Tour Packages, Dubai City Tours",
+      "keywords": "Dubai tours, Yacht Charter Dubai, Desert Safari, UAE travel agency, Dream Routes",
+      "description": "Your ultimate partner for travel and tourism in the UAE. Discover Dubai Marina cruises, Desert Safaris, and luxury yacht charters."
+    },
+    "logo": "/logo.png",
+    "popup": {
+      "image": "/uploads/1795511250696-dreamroutes_air_to_air_visa_change_1400_aed_poster.png",
+      "title": "Air-to-Air Visa Change",
+      "enabled": true,
+      "description": "Air-to-Air Visa Change — AED 1,400\nAvailable exclusively for Indian and Filipino nationals.\nGet professional application support and smoother travel planning with Dream Routes Tourism.\n⏳ Grab the deal fast!\n📞 +971 04 220 7472\n\n📲 +971 56 515 2143\n\n📧 info@dreamroutestourism.com\nSubject to eligibility and availability. Terms & conditions apply."
+    },
+    "socials": {
+      "tiktok": "https://www.tiktok.com/@dreamroutestourism",
+      "facebook": "https://www.facebook.com/profile.php?id=61556768529484",
+      "linkedin": "https://www.linkedin.com/company/dream-routes-tourism-llc",
+      "instagram": "https://www.instagram.com/dreamroutestourism/"
+    },
+    "currency": "AED",
+    "siteName": "Dream Routes Tourism",
+    "heroImage": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c",
+    "description": "Your ultimate partner for travel and tourism in the UAE. Limited-time deals on Dubai City Tours and Luxury Yacht Charters. Save up to 20%."
+  },
   "enquiries": [],
-  "reviews": [
+  "reviewsMeta": {
+    "rating": 4.9,
+    "totalReviews": 7,
+    "syncedAt": "2026-12-05T10:06:43.699Z"
+  },
+  "destinations": [
     {
-      "id": "rev-1",
-      "name": "Mohammed Al Rashidi",
-      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "a week ago",
-      "badge": "Local Guide • 23 reviews",
-      "service": "Desert Safari & BBQ",
-      "comment": "Excellent experience with Dream Routes Tourism! The desert safari was beyond expectations — dune bashing, camel riding, and an amazing BBQ dinner with cultural shows. Very professional team, punctual pickup, and great value for money. Highly recommended for anyone visiting Dubai!"
+      "id": "1",
+      "name": "Baku",
+      "image": "/uploads/1795510629772-Gemini_Generated_Image-(1).jpeg",
+      "price": 2900,
+      "country": "Azerbaijan",
+      "details": "Discover the striking blend of old and new in Azerbaijan’s capital. Explore the UNESCO-listed Old City (Icherisheher), marvel at the futuristic Flame Towers, and stroll along the scenic Caspian Sea promenade.",
+      "departureType": "flexible"
     },
     {
-      "id": "rev-2",
-      "name": "Priya Sharma",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "2 weeks ago",
-      "badge": "Verified Reviewer",
-      "service": "Yacht Charter – Dubai Marina",
-      "comment": "We booked a private yacht for our anniversary through Dream Routes and it was absolutely magical. The yacht was clean and luxurious, the crew was friendly and attentive, and the sunset views over the Marina were stunning. Worth every dirham! Thank you team!"
+      "id": "2",
+      "name": "Shahdag Mountain Resort",
+      "image": "/uploads/1795510772177-Gemini_Generated_Image-(2).jpeg",
+      "price": 1500,
+      "country": "Azerbaijan",
+      "details": "Escape to the Greater Caucasus Mountains for world-class winter skiing and refreshing summer outdoor adventures. Enjoy cable car rides, mountain coaster thrilling tracks, and breathtaking alpine landscapes.",
+      "departureType": "fixed"
     },
     {
-      "id": "rev-3",
-      "name": "James O'Brien",
-      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "3 weeks ago",
-      "badge": "Local Guide • 47 reviews",
-      "service": "Abu Dhabi City Tour",
-      "comment": "Booked the Abu Dhabi full-day tour and it was brilliantly organized. Our guide was very knowledgeable and passionate about UAE history. Sheikh Zayed Grand Mosque left us speechless. Smooth pickup from Dubai hotel, comfortable van, and great communication throughout. 5 stars!"
+      "id": "3",
+      "name": "Yerevan",
+      "image": "/uploads/1795510778315-Gemini_Generated_Image-(4).jpeg",
+      "price": 1799,
+      "country": "Armenia",
+      "details": "Experience the charm of the \"Pink City,\" one of the world's oldest continuously inhabited cities. Visit the majestic Cascade Complex, Republic Square, and enjoy authentic Armenian cuisine and culture.",
+      "departureType": "flexible"
     },
     {
-      "id": "rev-4",
-      "name": "Fatima Al Zaabi",
-      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "a month ago",
-      "badge": "Verified Reviewer",
-      "service": "Burj Khalifa Fast-Track",
-      "comment": "Dream Routes made our Dubai visit truly special. They arranged our Burj Khalifa tickets, visa, and hotel transfers all in one package at a very competitive price. No hidden costs, very transparent, and customer service was outstanding. Will use them again on my next trip!"
+      "id": "4",
+      "name": "Lake Sevan & Tsaghkadzor",
+      "image": "/uploads/1795510784847-Gemini_Generated_Image-(3).jpeg",
+      "price": 1699,
+      "country": "Armenia",
+      "details": "Tour the high-altitude \"Jewel of Armenia,\" Lake Sevan, featuring the iconic hilltop Sevanavank Monastery, followed by a visit to the lush mountain resort town of Tsaghkadzor.",
+      "departureType": "fixed"
+    }
+  ],
+  "newsletterSubscribers": [
+    {
+      "id": "1796463514584",
+      "email": "info@dreamroutestourism.com",
+      "status": "subscribed",
+      "subscribedAt": "2026-12-05T09:38:34.584Z"
     },
     {
-      "id": "rev-5",
-      "name": "Lena Müller",
-      "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "a month ago",
-      "badge": "Local Guide • 11 reviews",
-      "service": "Dubai City Tour",
-      "comment": "First time in Dubai and Dream Routes made it unforgettable! The city tour covered Gold Souk, Spice Souk, the Creek, and modern Downtown. Our guide spoke excellent English and was so helpful with photo spots. Affordable prices and top-notch service. Strongly recommended!"
-    },
-    {
-      "id": "rev-6",
-      "name": "Rajesh Pillai",
-      "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=200&auto=format&fit=crop",
-      "rating": 5,
-      "date": "2 months ago",
-      "badge": "Verified Reviewer",
-      "service": "Visa & Travel Services",
-      "comment": "Very reliable travel agency in Dubai. Dream Routes helped us with visit visas for 4 family members quickly and without any issues. They are professional, honest, and keep you updated throughout the process. Happy to recommend to anyone needing visa or travel assistance in the UAE."
+      "id": "1796463497386",
+      "email": "test@user.com",
+      "status": "subscribed",
+      "subscribedAt": "2026-12-05T09:38:17.386Z"
     }
   ]
 }

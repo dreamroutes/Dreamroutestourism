@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Plane, Calendar, MapPin, User, Mail, Phone, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
@@ -12,36 +12,53 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
   const { data } = useData();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
-    const formData = new FormData(e.target as HTMLFormElement);
-    const data = Object.fromEntries(formData.entries());
+    setErrorMsg("");
+    const formData = new FormData(form);
+    const formEntries = Object.fromEntries(formData.entries());
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: 'ac92ac9a-c19a-4d16-beca-48430c2864ba',
-          subject: 'New Booking Request from Dream Routes Tourism Website',
-          ...data
-        })
-      });
+      const [dbResult, emailResult] = await Promise.allSettled([
+        fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formEntries),
+        }),
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: 'ac92ac9a-c19a-4d16-beca-48430c2864ba',
+            subject: 'New Booking Request from Dream Routes Tourism Website',
+            ...formEntries,
+          }),
+        }),
+      ]);
 
-      if (res.ok) {
+      const dbOk = dbResult.status === 'fulfilled' && dbResult.value.ok;
+      const emailOk = emailResult.status === 'fulfilled' && emailResult.value.ok;
+
+      if (dbOk || emailOk) {
+        form.reset();
         setIsSubmitted(true);
         setTimeout(() => {
           setIsSubmitted(false);
           onClose();
         }, 3000);
+      } else {
+        setErrorMsg("Could not submit your request. Please try again.");
       }
     } catch (err) {
       console.error("Booking error:", err);
+      setErrorMsg("Could not submit your request. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -135,10 +152,13 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-accent text-[#080E18] py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-white transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+                    className="w-full bg-accent text-[#080E18] py-4 rounded-lg font-bold uppercase tracking-widest hover:brightness-110 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed shadow-md cursor-pointer"
                   >
                     {isSubmitting ? "Sending..." : "Request Booking"}
                   </button>
+                  {errorMsg && (
+                    <p className="text-center text-sm font-medium text-red-500">{errorMsg}</p>
+                  )}
                 </form>
               </>
             )}

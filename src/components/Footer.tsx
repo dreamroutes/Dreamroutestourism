@@ -1,12 +1,87 @@
-import { Instagram, Twitter, Facebook, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Instagram, Twitter, Facebook, ArrowRight, Check, Loader2 } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { LegalModal, LegalDocType } from './LegalModal';
+
+const WEB3FORMS_ACCESS_KEY = 'ac92ac9a-c19a-4d16-beca-48430c2864ba';
 
 export function Footer() {
   const { data } = useData();
   const { theme } = useTheme();
   const socials = data?.settings.socials;
   const isLight = theme === 'light';
+
+  const [email, setEmail] = useState('');
+  const [isFocused, setIsFocused] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) return;
+
+    setSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
+      const result = await res.json();
+
+      if (!res.ok || !result.success) {
+        setFeedback({
+          type: 'error',
+          text: result.error || 'Could not subscribe. Please check your email.',
+        });
+        return;
+      }
+
+      if (!result.alreadySubscribed) {
+        try {
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: 'New Newsletter Subscription - Dream Routes Tourism Website',
+              from_name: 'Dream Routes Tourism Newsletter',
+              email: trimmedEmail,
+              message: `New newsletter subscriber: ${trimmedEmail}\nSubscribed at: ${new Date().toISOString()}`,
+            }),
+          });
+        } catch (emailErr) {
+          console.error('Newsletter notification email error:', emailErr);
+        }
+      }
+
+      setFeedback({
+        type: 'success',
+        text: result.alreadySubscribed
+          ? "You're already subscribed to our newsletter."
+          : 'Thank you for subscribing!',
+      });
+      if (!result.alreadySubscribed) {
+        setEmail('');
+      }
+    } catch (err) {
+      console.error('Newsletter submit error:', err);
+      setFeedback({
+        type: 'error',
+        text: 'Network error. Please try again.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const socialIcons = [
     { Icon: Instagram, href: socials?.instagram },
@@ -31,7 +106,7 @@ export function Footer() {
 
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center gap-3 mb-8">
               <img
                 src={data?.settings.logo || '/logo.png'}
                 alt={data?.settings.siteName || 'Dream Routes Tourism'}
@@ -39,9 +114,6 @@ export function Footer() {
                 style={{ background: 'white', padding: '5px', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}
               />
             </div>
-            <p className={`text-base max-w-sm leading-relaxed font-normal mb-8 ${isLight ? 'text-[#334155]' : 'text-[#E2E8F0]'}`}>
-              {data?.settings.description}
-            </p>
             <div className="flex gap-3">
               {socialIcons.map(({ Icon, href }, i) => (
                 <a
@@ -115,27 +187,58 @@ export function Footer() {
             <p className={`text-sm mb-6 font-normal leading-relaxed ${isLight ? 'text-[#334155]' : 'text-[#E2E8F0]'}`}>
               Subscribe for secret travel deals and curated tour itineraries.
             </p>
-            <div className="relative">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full rounded-full py-3.5 pl-5 pr-14 text-sm focus:outline-none transition-colors"
+            <form onSubmit={handleNewsletterSubmit} className="space-y-2.5">
+              <div
+                className="flex items-center gap-2 rounded-full p-1.5 transition-colors"
                 style={{
                   background: isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.08)',
-                  border: isLight ? '1px solid rgba(200, 169, 110, 0.45)' : '1px solid rgba(200, 169, 110, 0.35)',
-                  color: isLight ? '#0E1724' : '#FFFFFF',
+                  border: isFocused
+                    ? `1px solid ${isLight ? '#B48A45' : '#E8D5A8'}`
+                    : `1px solid ${isLight ? 'rgba(200, 169, 110, 0.45)' : 'rgba(200, 169, 110, 0.35)'}`,
                 }}
-                onFocus={e => (e.currentTarget.style.borderColor = isLight ? '#B48A45' : '#E8D5A8')}
-                onBlur={e => (e.currentTarget.style.borderColor = isLight ? 'rgba(200, 169, 110, 0.45)' : 'rgba(200, 169, 110, 0.35)')}
-              />
-              <button
-                aria-label="Subscribe"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105"
-                style={{ background: '#C8A96E', color: '#080E18' }}
               >
-                <ArrowRight size={16} />
-              </button>
-            </div>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  onFocus={() => setIsFocused(true)}
+                  onBlur={() => setIsFocused(false)}
+                  placeholder="Your email address"
+                  aria-label="Email address for newsletter"
+                  disabled={submitting}
+                  className="flex-1 min-w-0 rounded-full bg-transparent pl-4 pr-2 py-2 text-sm focus:outline-none disabled:opacity-60"
+                  style={{ color: isLight ? '#0E1724' : '#FFFFFF' }}
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  aria-label="Subscribe"
+                  className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  style={{ background: '#C8A96E', color: '#080E18' }}
+                >
+                  {submitting ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : feedback?.type === 'success' ? (
+                    <Check size={16} />
+                  ) : (
+                    <ArrowRight size={16} />
+                  )}
+                </button>
+              </div>
+              {feedback && (
+                <p
+                  role="status"
+                  className={`text-xs pl-2 ${
+                    feedback.type === 'success'
+                      ? isLight ? 'text-emerald-700' : 'text-emerald-400'
+                      : isLight ? 'text-red-600' : 'text-red-400'
+                  }`}
+                >
+                  {feedback.text}
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
@@ -147,21 +250,38 @@ export function Footer() {
           <p className={`text-xs tracking-widest uppercase font-normal ${isLight ? 'text-[#64748B]' : 'text-[#94A3B8]'}`}>
             © {new Date().getFullYear()} Dream Route Tourism LLC. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            {['Privacy Policy', 'Terms of Service'].map(t => (
-              <a
-                key={t}
-                href="#"
-                className={`text-xs tracking-widest uppercase transition-colors duration-200 ${
-                  isLight ? 'text-[#64748B] hover:text-[#B48A45]' : 'text-[#94A3B8] hover:text-[#E8D5A8]'
-                }`}
-              >
-                {t}
-              </a>
-            ))}
+          <div className="flex flex-wrap justify-center gap-6 md:gap-8">
+            <button
+              type="button"
+              onClick={() => setLegalDoc('privacy')}
+              className={`text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer ${
+                isLight ? 'text-[#64748B] hover:text-[#B48A45]' : 'text-[#94A3B8] hover:text-[#E8D5A8]'
+              }`}
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => setLegalDoc('terms')}
+              className={`text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer ${
+                isLight ? 'text-[#64748B] hover:text-[#B48A45]' : 'text-[#94A3B8] hover:text-[#E8D5A8]'
+              }`}
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-cookie-consent'))}
+              className={`text-xs tracking-widest uppercase transition-colors duration-200 cursor-pointer ${
+                isLight ? 'text-[#64748B] hover:text-[#B48A45]' : 'text-[#94A3B8] hover:text-[#E8D5A8]'
+              }`}
+            >
+              Cookie Preferences
+            </button>
           </div>
         </div>
       </div>
+      <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
     </footer>
   );
 }

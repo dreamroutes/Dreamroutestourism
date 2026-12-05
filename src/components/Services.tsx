@@ -82,7 +82,7 @@ export function Services({ onBookClick }: { onBookClick?: (service: any) => void
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold tracking-wider text-accent">
-                    {data?.settings.currency} {service.price}
+                    {data?.settings.currency || 'AED'} {service.price}
                   </span>
                   <button
                     onClick={() => onBookClick?.(service)}

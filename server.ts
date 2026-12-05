@@ -190,7 +190,8 @@ async function startServer() {
   };
 
   app.get("/api/data", async (req, res) => {
-    res.json(await getDbData());
+    const { newsletterSubscribers: _subscribers, ...publicData } = await getDbData();
+    res.json(publicData);
   });
 
   app.post("/api/admin/login", (req, res) => {
@@ -220,7 +221,13 @@ async function startServer() {
   });
 
   app.post("/api/admin/update", isAuthorized, async (req, res) => {
-    const newData = req.body;
+    const existing = await getDbData();
+    const newData = {
+      ...req.body,
+      enquiries: existing.enquiries ?? req.body.enquiries ?? [],
+      newsletterSubscribers: existing.newsletterSubscribers ?? req.body.newsletterSubscribers ?? [],
+      reviewsMeta: req.body.reviewsMeta ?? existing.reviewsMeta,
+    };
     await saveDbData(newData);
     await syncToDrive(newData);
     res.json({ success: true });
@@ -234,30 +241,47 @@ async function startServer() {
     }
 
     try {
-      const response = await fetch(`https://serpapi.com/search.json?engine=google_maps_reviews&place_id=${placeId}&api_key=${apiKey}`);
+      const response = await fetch(`https://serpapi.com/search.json?engine=google_maps_reviews&place_id=${encodeURIComponent(placeId)}&api_key=${encodeURIComponent(apiKey)}`);
       const data: any = await response.json();
       
       if (!data.reviews || data.reviews.length === 0) {
-        return res.status(404).json({ error: "No reviews found or invalid Place ID." });
+        return res.status(404).json({ error: data.error || "No reviews found or invalid Place ID." });
       }
 
-      const formattedReviews = data.reviews.slice(0, 10).map((r: any) => ({
-        id: `rev-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-        name: r.user?.name || "Google User",
-        avatar: r.user?.thumbnail || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
-        rating: r.rating,
-        date: r.date || "recently",
-        badge: "Verified Google Review",
-        service: "General",
-        comment: r.snippet || "Left a rating."
-      }));
+      const formattedReviews = data.reviews.slice(0, 10).map((r: any) => {
+        const reviewCount = r.user?.reviews;
+        const badge = r.user?.local_guide
+          ? `Local Guide${reviewCount ? ` • ${reviewCount} reviews` : ""}`
+          : reviewCount
+            ? `Google Reviewer • ${reviewCount} reviews`
+            : "Verified Google Review";
+
+        return {
+          id: r.review_id || `rev-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`,
+          name: r.user?.name || "Google User",
+          avatar: r.user?.thumbnail || "",
+          rating: r.rating || 5,
+          date: r.date || "recently",
+          badge,
+          service: r.source || "Google Review",
+          comment: r.extracted_snippet?.original || r.snippet || "Left a rating.",
+          link: r.link || undefined,
+        };
+      });
+
+      const reviewsMeta = {
+        rating: typeof data.place_info?.rating === "number" ? data.place_info.rating : undefined,
+        totalReviews: typeof data.place_info?.reviews === "number" ? data.place_info.reviews : formattedReviews.length,
+        syncedAt: new Date().toISOString(),
+      };
 
       const dbData = await getDbData();
       dbData.reviews = formattedReviews;
+      dbData.reviewsMeta = reviewsMeta;
       await saveDbData(dbData);
       await syncToDrive(dbData);
       
-      res.json({ success: true, reviews: formattedReviews });
+      res.json({ success: true, reviews: formattedReviews, reviewsMeta });
     } catch (error: any) {
       console.error("Failed to sync reviews:", error);
       res.status(500).json({ error: "Failed to fetch reviews from SerpApi." });
@@ -328,6 +352,68 @@ async function startServer() {
     const data = await getDbData();
     data.enquiries = (data.enquiries || []).filter((e: any) => e.id !== id);
     await saveDbData(data);
+    res.json({ success: true });
+  });
+
+  // --- NEWSLETTER ROUTES ---
+
+  app.post("/api/newsletter", async (req, res) => {
+    const rawEmail = typeof req.body?.email === "string" ? req.body.email.trim() : "";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!rawEmail || !emailRegex.test(rawEmail)) {
+      return res.status(400).json({ success: false, error: "Please enter a valid email address." });
+    }
+
+    const normalizedEmail = rawEmail.toLowerCase();
+    const data = await getDbData();
+    if (!Array.isArray(data.newsletterSubscribers)) {
+      data.newsletterSubscribers = [];
+    }
+
+    const existing = data.newsletterSubscribers.find(
+      (sub: any) => typeof sub?.email === "string" && sub.email.toLowerCase() === normalizedEmail
+    );
+    if (existing) {
+      return res.json({
+        success: true,
+        alreadySubscribed: true,
+        message: "You are already subscribed to our newsletter.",
+        subscriber: existing,
+      });
+    }
+
+    const subscriber = {
+      id: Date.now().toString(),
+      email: normalizedEmail,
+      subscribedAt: new Date().toISOString(),
+      status: "subscribed",
+    };
+
+    data.newsletterSubscribers.unshift(subscriber);
+    await saveDbData(data);
+    await syncToDrive(data);
+
+    console.log(`[NEWSLETTER] Subscribed and saved to database: ${normalizedEmail}`);
+    res.json({
+      success: true,
+      alreadySubscribed: false,
+      message: "Subscribed successfully!",
+      subscriber,
+    });
+  });
+
+  app.get("/api/admin/newsletter", isAuthorized, async (req, res) => {
+    const data = await getDbData();
+    res.json(data.newsletterSubscribers || []);
+  });
+
+  app.post("/api/admin/newsletter/delete", isAuthorized, async (req, res) => {
+    const { id } = req.body;
+    const data = await getDbData();
+    data.newsletterSubscribers = (data.newsletterSubscribers || []).filter((s: any) => s.id !== id);
+    await saveDbData(data);
+    await syncToDrive(data);
     res.json({ success: true });
   });
 

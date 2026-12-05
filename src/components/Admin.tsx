@@ -11,8 +11,9 @@ export function Admin() {
   const [password, setPassword] = useState('');
   const [localData, setLocalData] = useState(data);
   const [enquiries, setEnquiries] = useState<any[]>([]);
+  const [newsletterSubscribers, setNewsletterSubscribers] = useState<any[]>([]);
   const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
-  const [activeTab, setActiveTab] = useState<'content' | 'enquiries'>('content');
+  const [activeTab, setActiveTab] = useState<'content' | 'enquiries' | 'newsletter'>('content');
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
@@ -26,8 +27,25 @@ export function Admin() {
       fetch('/api/admin/enquiries', { credentials: 'include' })
         .then(res => res.json())
         .then(res => setEnquiries(res));
+      fetch('/api/admin/newsletter', { credentials: 'include' })
+        .then(res => res.json())
+        .then(res => setNewsletterSubscribers(Array.isArray(res) ? res : []));
     }
   }, [isLoggedIn]);
+
+  const deleteSubscriber = async (id: string) => {
+    const res = await fetch('/api/admin/newsletter/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+      credentials: 'include'
+    });
+    if (res.ok) {
+      setNewsletterSubscribers(newsletterSubscribers.filter(s => s.id !== id));
+      setStatus({ type: 'success', message: 'Subscriber removed' });
+      setTimeout(() => setStatus(null), 3000);
+    }
+  };
 
   const deleteEnquiry = async (id: string) => {
     const res = await fetch('/api/admin/enquiries/delete', {
@@ -241,6 +259,13 @@ export function Admin() {
           >
             Enquiries / CRM
             {enquiries.length > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[8px] flex items-center justify-center text-white">{enquiries.length}</span>}
+          </button>
+          <button 
+            onClick={() => setActiveTab('newsletter')}
+            className={cn("px-6 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-all relative", activeTab === 'newsletter' ? "bg-accent text-primary" : "bg-white/5 opacity-50 hover:opacity-100")}
+          >
+            Newsletter
+            {newsletterSubscribers.length > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 bg-accent text-primary rounded-full text-[8px] flex items-center justify-center font-bold">{newsletterSubscribers.length}</span>}
           </button>
         </div>
 
@@ -715,7 +740,7 @@ export function Admin() {
               </section>
             </div>
           </div>
-        ) : (
+        ) : activeTab === 'enquiries' ? (
           <div className="space-y-6">
             {enquiries.length === 0 ? (
               <div className="p-20 border border-dashed border-white/10 rounded-3xl text-center">
@@ -755,6 +780,42 @@ export function Admin() {
                     className="p-4 rounded-xl text-red-500/50 hover:text-red-500 hover:bg-red-500/10 transition-all opacity-0 group-hover:opacity-100"
                   >
                     <Trash2 size={20} />
+                  </button>
+                </motion.div>
+              ))
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {newsletterSubscribers.length === 0 ? (
+              <div className="p-20 border border-dashed border-white/10 rounded-3xl text-center">
+                <p className="opacity-50 font-light">No newsletter subscribers yet.</p>
+              </div>
+            ) : (
+              newsletterSubscribers.map((sub) => (
+                <motion.div
+                  key={sub.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-6 rounded-2xl bg-surface border border-white/10 flex items-center justify-between gap-4 group"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent shrink-0">
+                      <Mail size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-semibold truncate">{sub.email}</p>
+                      <p className="text-[11px] opacity-50 uppercase tracking-widest">
+                        {sub.subscribedAt ? new Date(sub.subscribedAt).toLocaleString() : 'Subscribed'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => deleteSubscriber(sub.id)}
+                    className="p-3 rounded-xl text-red-500/60 hover:text-red-500 hover:bg-red-500/10 transition-all"
+                    aria-label={`Remove ${sub.email}`}
+                  >
+                    <Trash2 size={18} />
                   </button>
                 </motion.div>
               ))

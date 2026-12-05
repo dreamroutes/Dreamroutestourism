@@ -1,5 +1,26 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Plane, Clock, DollarSign, ArrowRight, MapPin } from 'lucide-react';
+import { X, Plane, Clock, ArrowRight, MapPin } from 'lucide-react';
+import { useData } from '../contexts/DataContext';
+
+function DirhamIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 5h5.5a6.5 7 0 0 1 0 14H7Z" />
+      <line x1="4" y1="10" x2="14" y2="10" />
+      <line x1="4" y1="14" x2="14" y2="14" />
+    </svg>
+  );
+}
 
 interface ItemDetailModalProps {
   isOpen: boolean;
@@ -9,6 +30,7 @@ interface ItemDetailModalProps {
 }
 
 export function ItemDetailModal({ isOpen, onClose, item, onBookClick }: ItemDetailModalProps) {
+  const { data } = useData();
   if (!item) return null;
 
   return (
@@ -58,7 +80,7 @@ export function ItemDetailModal({ isOpen, onClose, item, onBookClick }: ItemDeta
               
               <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-tight text-text">{item.title || item.name}</h2>
               
-              {item.country && (
+              {(item.country || item.location) && (
                 <div className="flex items-center gap-2 mb-6 opacity-70">
                   <MapPin size={16} className="text-accent" />
                   <span className="text-sm uppercase tracking-widest font-bold text-text">{item.country || item.location}</span>
@@ -82,11 +104,11 @@ export function ItemDetailModal({ isOpen, onClose, item, onBookClick }: ItemDeta
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-text/5 border border-text/10 flex items-center justify-center text-accent">
-                      <DollarSign size={18} />
+                      <DirhamIcon size={18} />
                     </div>
                     <div>
                       <p className="text-[10px] text-text/50 uppercase font-bold tracking-widest">Price Starting From</p>
-                      <p className="text-sm font-bold text-text">AED {item.price}</p>
+                      <p className="text-sm font-bold text-text">{data?.settings.currency || 'AED'} {item.price}</p>
                     </div>
                   </div>
                 </div>
@@ -98,7 +120,7 @@ export function ItemDetailModal({ isOpen, onClose, item, onBookClick }: ItemDeta
                     onClose();
                     onBookClick();
                   }}
-                  className="w-full bg-accent text-[#080E18] py-5 rounded-2xl font-bold uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-accent/20"
+                  className="w-full bg-accent text-[#080E18] py-5 rounded-2xl font-bold uppercase tracking-widest flex items-center justify-center gap-3 hover:brightness-110 transition-all shadow-xl shadow-accent/20 cursor-pointer"
                 >
                   Request Booking
                   <ArrowRight size={20} />

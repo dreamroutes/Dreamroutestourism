@@ -25,6 +25,7 @@ import { ItemDetailModal } from './components/ItemDetailModal';
 import { AllPackages } from './pages/AllPackages';
 import { OfferPopup } from './components/OfferPopup';
 import { VCardPage } from './pages/VCardPage';
+import { CookieConsent } from './components/CookieConsent';
 
 function MainLayout() {
   const { data, loading } = useData();
@@ -159,6 +160,7 @@ function AppContent() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/dreamroutes" element={<VCardPage />} />
       </Routes>
+      <CookieConsent />
     </Router>
   );
 }

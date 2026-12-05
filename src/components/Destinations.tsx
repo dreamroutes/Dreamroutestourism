@@ -124,7 +124,9 @@ export function Destinations({ onItemClick, onBookClick }: { onItemClick?: (item
 
                         <div className="flex items-center justify-between overflow-hidden">
                           <div className="space-y-1">
-                            <p className="text-accent font-bold text-sm tracking-widest">AED {dest.price}</p>
+                            <p className="text-accent font-bold text-sm tracking-widest">
+                              {data?.settings.currency || 'AED'} {dest.price}
+                            </p>
                             <button
                               onClick={() => onItemClick?.(dest)}
                               className="text-[10px] font-bold uppercase tracking-widest text-white/70 hover:text-accent transition-colors"

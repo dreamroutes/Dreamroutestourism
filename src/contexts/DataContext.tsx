@@ -77,6 +77,20 @@ export interface Review {
   badge: string;
   service: string;
   comment: string;
+  link?: string;
+}
+
+export interface ReviewsMeta {
+  rating?: number;
+  totalReviews?: number;
+  syncedAt?: string;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  subscribedAt: string;
+  status?: string;
 }
 
 interface AppData {
@@ -85,7 +99,9 @@ interface AppData {
   destinations: Destination[];
   packages: Package[];
   enquiries: Enquiry[];
+  newsletterSubscribers?: NewsletterSubscriber[];
   reviews?: Review[];
+  reviewsMeta?: ReviewsMeta;
 }
 
 interface DataContextType {

@@ -1,34 +1,67 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Phone, Mail, Send } from 'lucide-react';
 
 export function Contact() {
   const [result, setResult] = useState("");
+  const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setIsSubmitting(true);
     setResult("");
-    
-    const formData = new FormData(event.currentTarget);
+    setIsError(false);
+
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+      destination: "Contact Form",
+    };
+
     formData.append("access_key", "ac92ac9a-c19a-4d16-beca-48430c2864ba");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
+    try {
+      const [dbResult, emailResult] = await Promise.allSettled([
+        fetch("/api/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }),
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData,
+        }),
+      ]);
 
-    const data = await response.json();
+      const dbOk = dbResult.status === "fulfilled" && dbResult.value.ok;
+      let emailOk = false;
+      let emailMessage = "";
+      if (emailResult.status === "fulfilled") {
+        const emailData = await emailResult.value.json();
+        emailOk = Boolean(emailData.success);
+        emailMessage = emailData.message || "";
+      }
 
-    if (data.success) {
-      setResult("Request sent successfully!");
-      event.currentTarget.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message || "An error occurred");
+      if (dbOk || emailOk) {
+        setResult("Request sent successfully!");
+        setIsError(false);
+        form.reset();
+      } else {
+        setResult(emailMessage || "An error occurred. Please try again.");
+        setIsError(true);
+      }
+    } catch (err) {
+      console.error("Contact form error:", err);
+      setResult("An error occurred. Please try again.");
+      setIsError(true);
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
@@ -183,13 +216,13 @@ export function Contact() {
                 <button 
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-accent text-primary font-bold uppercase tracking-widest py-4 rounded-xl mt-2 flex items-center justify-center gap-2 hover:bg-white transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full bg-accent text-[#080E18] font-bold uppercase tracking-widest py-4 rounded-xl mt-2 flex items-center justify-center gap-2 hover:brightness-110 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer shadow-md"
                 >
                   <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                   {!isSubmitting && <Send size={18} />}
                 </button>
                 {result && (
-                  <p className={`text-center font-medium mt-2 ${result.includes("Error") || result.includes("error") ? "text-red-400" : "text-green-400"}`}>
+                  <p className={`text-center font-medium mt-2 ${isError ? "text-red-500" : "text-emerald-500"}`}>
                     {result}
                   </p>
                 )}

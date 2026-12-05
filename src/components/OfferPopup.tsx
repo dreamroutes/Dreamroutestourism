@@ -43,7 +43,7 @@ export function OfferPopup({ onContactClick }: OfferPopupProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3 }}
-            className="relative w-full max-w-md bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10"
+            className="relative w-full max-w-md bg-surface border border-text/15 rounded-3xl overflow-hidden shadow-2xl z-10 text-text"
           >
             <button
               onClick={() => setIsOpen(false)}
@@ -72,7 +72,7 @@ export function OfferPopup({ onContactClick }: OfferPopupProps) {
                 <h3 className="text-2xl font-bold tracking-tighter text-text">
                   {title}
                 </h3>
-                <p className="text-gray-400 font-light text-sm leading-relaxed">
+                <p className="text-text/75 font-light text-sm leading-relaxed whitespace-pre-line">
                   {description}
                 </p>
               </div>
@@ -83,13 +83,13 @@ export function OfferPopup({ onContactClick }: OfferPopupProps) {
                     setIsOpen(false);
                     onContactClick();
                   }}
-                  className="flex-grow bg-accent text-primary font-bold uppercase tracking-widest text-xs py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-white hover:text-primary transition-all duration-300"
+                  className="flex-grow bg-accent text-[#080E18] font-bold uppercase tracking-widest text-xs py-4 rounded-xl flex items-center justify-center gap-2 hover:brightness-110 transition-all duration-300 cursor-pointer"
                 >
                   Contact Now <ArrowUpRight size={16} />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="sm:px-6 bg-white/5 border border-white/10 text-text font-bold uppercase tracking-widest text-xs py-4 rounded-xl hover:bg-white/10 transition-all duration-300"
+                  className="sm:px-6 bg-text/5 border border-text/15 text-text font-bold uppercase tracking-widest text-xs py-4 rounded-xl hover:bg-text/10 transition-all duration-300 cursor-pointer"
                 >
                   Maybe Later
                 </button>
