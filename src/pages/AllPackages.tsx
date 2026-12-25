@@ -34,14 +34,14 @@ export function AllPackages() {
     <div className="min-h-screen bg-primary text-text">
       <Navbar onBookClick={() => setIsBookingOpen(true)} />
       
-      <main className="pt-32 pb-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <main className="pt-24 md:pt-32 pb-16 md:pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-6 md:gap-8">
             <div>
               <motion.p 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-accent font-bold uppercase tracking-[0.4em] text-xs mb-4"
+                className="text-accent font-bold uppercase tracking-[0.4em] text-xs mb-3 md:mb-4"
               >
                 Our Collection
               </motion.p>
@@ -49,7 +49,7 @@ export function AllPackages() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="text-5xl md:text-7xl font-bold tracking-tighter"
+                className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter"
               >
                 Explore All <br />
                 <span className="font-serif italic text-accent">Travel Packages</span>
@@ -68,14 +68,14 @@ export function AllPackages() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
             {packages.map((pkg, i) => (
               <motion.div
                 key={pkg.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.05 }}
-                className="group relative h-[500px] overflow-hidden rounded-3xl shadow-xl"
+                className="group relative h-[300px] sm:h-[380px] md:h-[500px] overflow-hidden rounded-2xl md:rounded-3xl shadow-xl"
               >
                 <img 
                   src={pkg.image} 

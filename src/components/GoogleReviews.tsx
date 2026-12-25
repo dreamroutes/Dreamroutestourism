@@ -14,6 +14,15 @@ export function GoogleReviews() {
   const totalReviews = data?.reviewsMeta?.totalReviews ?? reviews.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  React.useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Auto-play carousel every 5 seconds
   React.useEffect(() => {
@@ -35,14 +44,14 @@ export function GoogleReviews() {
   };
 
   return (
-    <section id="reviews" className="py-24 md:py-32 section-overlay relative overflow-hidden">
+    <section id="reviews" className="py-14 md:py-28 section-overlay relative overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Header with Google Rating Badge */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16 pb-12 border-b border-text/10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 mb-10 md:mb-16 pb-8 md:pb-12 border-b border-text/10">
           <div className="text-center md:text-left">
             <div className="inline-flex items-center gap-2 bg-surface border border-text/10 rounded-full px-4 py-1.5 mb-4 shadow-sm">
               {/* Google G Logo SVG */}
@@ -117,8 +126,8 @@ export function GoogleReviews() {
 
           {/* Cards Container */}
           {reviews.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {Array.from({ length: Math.min(3, reviews.length) }, (_, offset) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {Array.from({ length: Math.min(isMobile ? 1 : 3, reviews.length) }, (_, offset) => {
               const reviewIndex = (currentIndex + offset) % reviews.length;
               const review = reviews[reviewIndex];
               return (
@@ -127,7 +136,7 @@ export function GoogleReviews() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: offset * 0.1 }}
-                  className="bg-surface border border-text/10 rounded-3xl p-8 flex flex-col justify-between hover:border-accent/40 transition-all duration-300 shadow-xl relative group"
+                  className="bg-surface border border-text/10 rounded-2xl md:rounded-3xl p-5 md:p-8 flex flex-col justify-between hover:border-accent/40 transition-all duration-300 shadow-xl relative group"
                 >
                   {/* Watermark Quote Icon */}
                   <MessageSquareQuote className="absolute top-6 right-6 text-text/5 group-hover:text-accent/10 transition-colors" size={48} />

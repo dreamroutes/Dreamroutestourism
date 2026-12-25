@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
@@ -9,27 +9,38 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
   const { data } = useData();
   const packages = data?.packages || [];
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   if (packages.length === 0) return null;
 
-  const visibleCount = 3;
+  const visibleCount = isMobile ? 1 : 3;
   const maxIndex = Math.max(0, packages.length - visibleCount);
+  const safeIndex = Math.min(currentIndex, maxIndex);
 
   const prev = () => setCurrentIndex(i => Math.max(0, i - 1));
   const next = () => setCurrentIndex(i => Math.min(maxIndex, i + 1));
 
-  const visible = packages.slice(currentIndex, currentIndex + visibleCount);
+  const visible = packages.slice(safeIndex, safeIndex + visibleCount);
 
   return (
-    <section id="packages" className="py-24 md:py-32 section-overlay overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+    <section id="packages" className="py-14 md:py-28 section-overlay overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-16 gap-5 md:gap-8">
           <div className="max-w-2xl">
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-accent font-bold uppercase tracking-[0.3em] text-xs mb-4"
+              className="text-accent font-bold uppercase tracking-[0.3em] text-xs mb-3 md:mb-4"
             >
               Exclusive Offers
             </motion.p>
@@ -37,7 +48,7 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-6xl font-bold tracking-tighter"
+              className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter"
             >
               Tour <br />
               <span className="font-serif italic text-accent">Packages</span>
@@ -60,22 +71,34 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
           <button
             onClick={prev}
             disabled={currentIndex === 0}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 z-20 w-12 h-12 rounded-full bg-surface border border-text/10 flex items-center justify-center text-text hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 shadow-xl disabled:opacity-20 disabled:cursor-not-allowed"
+            className="absolute left-2 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-5 z-20 w-9 h-9 md:w-12 md:h-12 rounded-full bg-surface/95 border border-text/15 flex items-center justify-center text-text hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 shadow-xl disabled:opacity-20 disabled:cursor-not-allowed"
             aria-label="Previous packages"
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
 
           {/* Cards */}
-          <div className="overflow-hidden">
+          <div
+            className="overflow-hidden"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current === null) return;
+              const delta = touchStartX.current - e.changedTouches[0].clientX;
+              if (delta > 45) next();
+              if (delta < -45) prev();
+              touchStartX.current = null;
+            }}
+          >
             <AnimatePresence mode="wait">
               <motion.div
-                key={currentIndex}
+                key={safeIndex}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.35 }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
               >
                 {visible.map((pkg, i) => (
                   <motion.div
@@ -83,9 +106,9 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.08 }}
-                    className="h-[550px]"
+                    className="h-[300px] sm:h-[380px] md:h-[500px]"
                   >
-                    <TiltCard className="group relative h-full w-full overflow-hidden rounded-3xl" intensity={8} glare={true}>
+                    <TiltCard className="group relative h-full w-full overflow-hidden rounded-2xl md:rounded-3xl" intensity={8} glare={true}>
                       <img
                         src={pkg.image}
                         alt={pkg.title}
@@ -93,12 +116,12 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-[#080E18]/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
-                      <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                        <div className="flex items-center gap-2 mb-2">
-                          <MapPin size={14} className="text-accent" />
+                      <div className="absolute inset-0 p-5 md:p-8 flex flex-col justify-end">
+                        <div className="flex items-center gap-2 mb-1.5 md:mb-2">
+                          <MapPin size={13} className="text-accent" />
                           <span className="text-[10px] uppercase tracking-widest font-bold text-gray-200">{pkg.location}</span>
                         </div>
-                        <h3 className="text-3xl font-bold mb-4 text-white">{pkg.title}</h3>
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2.5 md:mb-4 text-white">{pkg.title}</h3>
 
                         <div className="flex items-center justify-between overflow-hidden">
                           <div className="space-y-1">
@@ -114,9 +137,9 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
                           </div>
                           <motion.div
                             onClick={onBookClick}
-                            className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#080E18] cursor-pointer hover:bg-accent transition-colors shadow-md"
+                            className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center text-[#080E18] cursor-pointer hover:bg-accent transition-colors shadow-md"
                           >
-                            <ArrowUpRight size={24} />
+                            <ArrowUpRight size={20} />
                           </motion.div>
                         </div>
                       </div>
@@ -131,10 +154,10 @@ export function Packages({ onItemClick, onBookClick }: { onItemClick?: (item: an
           <button
             onClick={next}
             disabled={currentIndex >= maxIndex}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 z-20 w-12 h-12 rounded-full bg-surface border border-text/10 flex items-center justify-center text-text hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 shadow-xl disabled:opacity-20 disabled:cursor-not-allowed"
+            className="absolute right-2 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-5 z-20 w-9 h-9 md:w-12 md:h-12 rounded-full bg-surface/95 border border-text/15 flex items-center justify-center text-text hover:bg-accent hover:text-primary hover:border-accent transition-all duration-300 shadow-xl disabled:opacity-20 disabled:cursor-not-allowed"
             aria-label="Next packages"
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
 
           {/* Dot Indicators */}

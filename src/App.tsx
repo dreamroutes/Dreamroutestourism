@@ -56,22 +56,22 @@ function MainLayout() {
         <Hero onBookClick={() => setIsBookingOpen(true)} />
         
         {/* About Section / Sub-Hero */}
-        <section id="about" className="py-24 md:py-40 text-center overflow-hidden section-overlay">
-          <div className="max-w-4xl mx-auto px-6">
+        <section id="about" className="py-14 md:py-32 text-center overflow-hidden section-overlay">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
             >
-              <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tighter leading-tight mb-12">
+              <h2 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-tight mb-6 md:mb-12">
                 We believe travel should be an <br />
                 <span className="font-serif italic text-accent underline decoration-accent/30 underline-offset-8">extension of your lifestyle</span>
               </h2>
-              <p className="text-text/60 text-lg md:text-xl font-light leading-relaxed mb-12">
+              <p className="text-text/60 text-sm sm:text-lg md:text-xl font-light leading-relaxed mb-8 md:mb-12">
                 {data?.settings.description}
               </p>
-              <div className="flex justify-center items-center gap-12 grayscale opacity-50 overflow-x-auto pb-4">
+              <div className="flex justify-center items-center gap-6 sm:gap-12 grayscale opacity-50 overflow-x-auto pb-2">
                 {['LUXURY', 'ELITE', 'PREMIUM', 'BESPOKE'].map((brand) => (
                   <span key={brand} className="text-xs font-bold tracking-[0.5em]">{brand}</span>
                 ))}

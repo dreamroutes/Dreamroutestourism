@@ -27,7 +27,7 @@ export function FloatingActions() {
   ].filter(link => link.href);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end gap-3">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -63,10 +63,10 @@ export function FloatingActions() {
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 hover:bg-green-600 transition-all duration-300"
+          className="group relative w-12 h-12 md:w-14 md:h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 hover:bg-green-600 transition-all duration-300"
         >
           <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-20 group-hover:opacity-0" />
-          <MessageCircle size={28} />
+          <MessageCircle size={24} />
         </a>
 
         {/* Social Toggle Button */}

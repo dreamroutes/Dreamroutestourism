@@ -13,21 +13,21 @@ export function Services({ onBookClick }: { onBookClick?: (service: any) => void
   const services = data?.services || [];
 
   return (
-    <section id="services" className="py-24 md:py-32 relative overflow-hidden" style={{ background: 'var(--surface)' }}>
+    <section id="services" className="py-14 md:py-28 relative overflow-hidden" style={{ background: 'var(--surface)' }}>
       {/* Subtle glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(200,169,110,0.06) 0%, transparent 70%)' }}
       />
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-10 md:mb-20">
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-[10px] font-bold uppercase tracking-[0.4em] mb-4"
+            className="text-[10px] font-bold uppercase tracking-[0.4em] mb-3 md:mb-4"
             style={{ color: '#C8A96E' }}
           >
             What We Offer
@@ -36,7 +36,7 @@ export function Services({ onBookClick }: { onBookClick?: (service: any) => void
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-bold tracking-tight text-text"
+            className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-text"
           >
             Travel Solutions<br />
             <em style={{ fontFamily: '"DM Serif Display", serif', color: '#C8A96E', fontWeight: 400, fontStyle: 'italic' }}>
@@ -73,7 +73,7 @@ export function Services({ onBookClick }: { onBookClick?: (service: any) => void
               </div>
 
               {/* Content */}
-              <div className="p-7">
+              <div className="p-5 md:p-7">
                 <h3 className="text-lg font-bold mb-3 leading-snug text-text">
                   {service.title}
                 </h3>

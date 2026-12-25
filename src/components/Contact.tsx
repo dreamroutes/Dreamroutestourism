@@ -65,12 +65,12 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 section-overlay relative overflow-hidden">
+    <section id="contact" className="py-14 md:py-28 section-overlay relative overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px] -translate-y-1/2" />
       
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-24">
           
           {/* Left Column: Contact Info */}
           <div className="flex-1">
@@ -167,7 +167,7 @@ export function Contact() {
             transition={{ delay: 0.4 }}
             className="flex-1"
           >
-            <div className="bg-surface border border-text/10 p-8 md:p-12 rounded-3xl shadow-xl relative backdrop-blur-xl">
+            <div className="bg-surface border border-text/10 p-5 sm:p-8 md:p-12 rounded-2xl md:rounded-3xl shadow-xl relative backdrop-blur-xl">
               {/* Decorative accent element */}
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-accent/20 rounded-full blur-[20px]" />
               
